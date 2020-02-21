@@ -6,7 +6,7 @@ Name: Jabref
 
 URL: https://github.com/JabRef/jabref
 
-One or two sentences describing it
+JabRef is an open-source, cross-platform citation and reference management tool.
 
 ## Onboarding experience
 
@@ -27,7 +27,7 @@ Optional (point 2): relation to design pattern(s).
 
 Title:
 
-URL:
+URL: https://github.com/JabRef/jabref/issues/5888
 
 Summary in one or two sentences
 
