@@ -38,11 +38,12 @@ Optional (point 2): relation to design pattern(s).
 
 ## Selected issue(s)
 
-Title: 
+Title: Integrate ShortSicence and BibSonomy #5888
 
 URL: https://github.com/JabRef/jabref/issues/5888
 
 Summary in one or two sentences
+* To integrate ShortSience.org that is a platform for post-publication and BibSonomy.org that is a tool to collect bibliopgrahic information.
 
 ### Requirements affected by functionality being refactored
 
