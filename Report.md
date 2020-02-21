@@ -11,11 +11,24 @@ JabRef is an open-source, cross-platform citation and reference management tool.
 ## Onboarding experience
 
 > Did it build and run as documented?
+Yes.
     
 > See the assignment for details; if everything works out of the box,
 there is no need to write much here. If the first project(s) you picked
 ended up being unsuitable, you can describe the "onboarding experience"
 for each project, along with reason(s) why you changed to a different one.
+
+> Did you have to install a lot of additional tools to build the software?
+No, the project used a gradle wrapper which took care of the different dependencies. The only thing we had to supply on our own was Java 13. 
+
+> Did the build conclude automatically without errors?
+The build passed without errors.
+
+> How well do examples and tests run on your system(s)?
+All tests concluded without errors on Linux and Windows, while one single test failed on mac. 
+
+> We also investigated a number of other projects, but other main contestors to Jabref was Zulip and Youtube-dl. Zulip was discarded, since it was not possible to run it locally, while Youtube-dl was deemed a bit too unstructured in it's dealings with issues (a lot of them where requests from users). 
+
 
 ## UML class diagram and its description
 
@@ -25,7 +38,7 @@ Optional (point 2): relation to design pattern(s).
 
 ## Selected issue(s)
 
-Title:
+Title: 
 
 URL: https://github.com/JabRef/jabref/issues/5888
 
