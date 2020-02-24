@@ -1,0 +1,1 @@
+[BibSonomy integration](https://www.bibsonomy.org/help_en/Integration) has information regarding how their API can be used and so on.
