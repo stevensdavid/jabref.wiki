@@ -98,3 +98,15 @@ The previous version implemented the synchronization functionality like this:
 
 And the conflict resolution like this:
 ![Sync](BibSonomy_sync_conflict.png)
+
+## Private documents
+It should be possible for the user to download his/her documents.
+
+The previous version implemented the functionality like this:
+![Export](BibSonomy_export.png)
+
+## Proxy settings
+It should be possible to access BibSonomy via a proxy.
+
+The previous version implemented this functionality via the same method that JabRef in itself implements it, by using the following command when starting up JabRef:
+`java -Dhttp.proxyHost="hostname" -Dhttp.proxyPort="portnumber"`
