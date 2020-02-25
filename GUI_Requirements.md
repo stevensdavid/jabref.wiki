@@ -1,12 +1,10 @@
 # GUI Requirements
 
-#### Settings
+## Settings
 The following settings should be available to alter for the user:
   * Credentials:
-    * Username to BibSonomy
+    * Setting the username to BibSonomy
     * Setting the API key to BibSonomy
-      * Can be found [here](http://www.bibsonomy.org/settings?seltab=2) if logged in
-      * Should be possible to store the key
   * Tag Cloud:
     * Set the number of Tags shown in the Tag cloud
     * Set ordering inside the Tag Cloud
@@ -22,7 +20,7 @@ The following settings should be available to alter for the user:
       * Update Tags on startup
       * Upload documents on export
       * Download documents on import
-  * Defafult visibility
+  * Default visibility
     * Private - The entries are only available to the user
     * Public - The entries are available to all users
   * Extra fields
@@ -32,12 +30,12 @@ This is how the old version presented the settings:
 
 ![Settings](BibSonomy_settings.png)
 
-#### Fetching new entries
+## Fetching new entries
 It should be possible to find new bibliographical entries to the user's collection. These new entries can be found in 2 ways:
   * Direct Search
   * The Tag Cloud
 
-## Direct Search
+### Direct Search
 It should be possible to search for new entries via:
   * Full text
   * Tags
@@ -46,7 +44,7 @@ This is how this functionality was implemented previously(where "Full text" can 
 
 ![Search](BibSonomy_search.png)
 
-## Tag cloud
+### Tag cloud
 There should be a list of tags which can be used to find new entries, based on the mode used, as well as the option set in the Settings(see Settings header):
  * User mode
       * The specific User
@@ -59,7 +57,7 @@ This is how the functionality was implemented before. It was also possible to re
 
 ![Tag cloud](BibSonomy_tag_cloud.png)
 
-## Filter found entries
+### Filter found entries
 The above mentioned actions(Tag Cloud and Direct Search), finds a collection of new entries to the user. All of these should be presented to the user, where the following information should be presented:
   * Checkbox for selecting/deselecting the entry ("Keep" in the old version)
   * Bibliographical data
