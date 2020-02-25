@@ -40,7 +40,7 @@ It should be possible to search for new entries via:
   * Full text
   * Tags
 
-This is how this functionality was implemented previously(where "Full text" can be excahanged for "Tag" in a dropdown menu):
+This is how this functionality was implemented previously(where "Full text" can be exchanged for "Tag" in a dropdown menu):
 
 ![Search](BibSonomy_search.png)
 
