@@ -5,7 +5,7 @@ It should be possible to find new bibliographical entries to the user's collecti
   * Direct Search
   * The Tag Cloud
 
-## Search
+## Direct Search
 It should be possible to search for new entries via:
   * Full text
   * Tags
