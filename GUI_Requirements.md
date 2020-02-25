@@ -71,7 +71,7 @@ The following actions should be possible to take:
   * Deselect all entries
   * Deselect all duplicates
   * Delete entry
-  * Generate key option
+  * Generate (BibTeX)key option
   * Save all selected entries
   * Stop querying the BibSonomy API
   * Cancel the search
