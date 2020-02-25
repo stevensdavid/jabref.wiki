@@ -81,3 +81,10 @@ The following actions should be possible to take:
 This is how the old functionality was presented:
 
 ![Found entries](BibSonomy_found_entries.png)
+
+## Exporting to BibSonomy
+It should be possible to export the entries to BibSonomy.
+
+The previous version implemented the functionality like this:
+
+![Export](BibSonomy_export.png)
