@@ -95,3 +95,10 @@ It should be possible to delete entries from the users own BibSonomy publication
 The previous version implemented the functionality like this:
 
 ![Delete](BibSonomy_delete_entries.png)
+
+## Synchronize
+It should be possible to synchronize local and remote BibTeX entries. If there is any differences it should be possible to solve the conflict.
+
+The previous version implemented the functionality like this:
+
+![Sync](BibSonomy_sync.png)
