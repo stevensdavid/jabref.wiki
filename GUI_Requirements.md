@@ -88,3 +88,10 @@ It should be possible to export the entries to BibSonomy.
 The previous version implemented the functionality like this:
 
 ![Export](BibSonomy_export.png)
+
+## Deleting entries
+It should be possible to delete entries from the users own BibSonomy publication collection.
+
+The previous version implemented the functionality like this:
+
+![Delete](BibSonomy_delete_entries.png)
