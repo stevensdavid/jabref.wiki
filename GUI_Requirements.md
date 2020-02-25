@@ -99,6 +99,8 @@ The previous version implemented the functionality like this:
 ## Synchronize
 It should be possible to synchronize local and remote BibTeX entries. If there is any differences it should be possible to solve the conflict.
 
-The previous version implemented the functionality like this:
-
+The previous version implemented the synchronization functionality like this:
 ![Sync](BibSonomy_sync.png)
+
+And the conflict resolution like this:
+![Sync](BibSonomy_sync_conflict.png)
