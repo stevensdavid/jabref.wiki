@@ -1,5 +1,37 @@
 # GUI Requirements
 
+#### Settings
+The following settings should be available to alter for the user:
+  * Credentials:
+    * Username to BibSonomy
+    * Setting the API key to BibSonomy
+      * Can be found [here](http://www.bibsonomy.org/settings?seltab=2) if logged in
+      * Should be possible to store the key
+  * Tag Cloud:
+    * Set the number of Tags shown in the Tag cloud
+    * Set ordering inside the Tag Cloud
+      * Frequency of use
+      * Alphabetical
+      * Folkrank
+      * Date
+  * Fetching posts
+    * Number of posts to fetch per request
+    * Options to:
+      * Show warning if more posts are available
+      * Show warning if a post is missing its Tag
+      * Update Tags on startup
+      * Upload documents on export
+      * Download documents on import
+  * Defafult visibility
+    * Private - The entries are only available to the user
+    * Public - The entries are available to all users
+  * Extra fields
+    * All the BibTeX fields which should be visible on the Extra tab in the entry editor of JabRef
+
+This is how the old version presented the settings:
+
+![Settings](BibSonomy_settings.png)
+
 #### Fetching new entries
 It should be possible to find new bibliographical entries to the user's collection. These new entries can be found in 2 ways:
   * Direct Search
@@ -15,9 +47,8 @@ This is how this functionality was implemented previously(where "Full text" can 
 ![Search](BibSonomy_search.png)
 
 ## Tag cloud
-There should be a list of tags which can be used to find new entries, based on the mode used:
+There should be a list of tags which can be used to find new entries, based on the mode used, as well as the option set in the Settings(see Settings header):
  * User mode
-    * Fetch tags based on frequency of use by
       * The specific User
       * All local users
       * A group the user is a part of
