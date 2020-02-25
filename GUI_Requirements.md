@@ -27,7 +27,6 @@ The following settings should be available to alter for the user:
     * All the BibTeX fields which should be visible on the Extra tab in the entry editor of JabRef
 
 This is how the old version presented the settings:
-
 ![Settings](BibSonomy_settings.png)
 
 ## Fetching new entries
@@ -41,7 +40,6 @@ It should be possible to search for new entries via:
   * Tags
 
 This is how this functionality was implemented previously:
-
 ![Search](BibSonomy_search.png)
 
 ### Tag cloud
@@ -54,7 +52,6 @@ There should be a list of tags which can be used to find new entries, based on t
     * Fetch public tags
 
 This is how the functionality was implemented before. It was also possible to reload the tag cloud by using the *Refresh* button:
-
 ![Tag cloud](BibSonomy_tag_cloud.png)
 
 ### Filter found entries
@@ -79,21 +76,18 @@ The following actions should be possible to take:
     * Extra information about the currently selected page
 
 This is how the old functionality was presented:
-
 ![Found entries](BibSonomy_found_entries.png)
 
 ## Exporting to BibSonomy
 It should be possible to export the entries to BibSonomy.
 
 The previous version implemented the functionality like this:
-
 ![Export](BibSonomy_export.png)
 
 ## Deleting entries
 It should be possible to delete entries from the users own BibSonomy publication collection.
 
 The previous version implemented the functionality like this:
-
 ![Delete](BibSonomy_delete_entries.png)
 
 ## Synchronize
