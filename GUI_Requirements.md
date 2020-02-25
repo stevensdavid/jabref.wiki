@@ -60,10 +60,11 @@ This is how the functionality was implemented before. It was also possible to re
 ### Filter found entries
 The above mentioned actions(Tag Cloud and Direct Search), finds a collection of new entries to the user. All of these should be presented to the user, where the following information should be presented:
   * Checkbox for selecting/deselecting the entry ("Keep" in the old version)
-  * Bibliographical data
+  * Bibliographical data (for example:)
     * Author
     * Title
-    * Etc
+    * Year
+    * Bibtexkey
 
 The following actions should be possible to take:
   * Select all entries
