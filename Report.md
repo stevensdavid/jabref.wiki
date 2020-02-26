@@ -38,25 +38,287 @@ Optional (point 2): relation to design pattern(s).
 
 ## Selected issue(s)
 
-Title: Integrate ShortSicence and BibSonomy #5888
+### Integrate ShortScience #6015
+Title: Integrate ShortScience #6015
+
+URL: https://github.com/JabRef/jabref/issues/6015
+
+Summary in one or two sentences
+* To integrate ShortScience which is a web page that provides user written summaries of papers.
+
+#### Requirements affected by functionality being refactored
+- 6015FR1 *Search ShortScience from JabRef*: There should be an easy way to query ShortScience based on the article title from within JabRef.  
+- 6015FR2 *Special character support*: The ShortScience querying functionality should support reserved special URL characters as defined by RFC3986.
+
+Optional (point 3): trace tests to requirements.
+- 6015FR1 is tested through `getShortScienceSearchURLLinksToSearchResults` and `getShortScienceSearchURLReturnsEmptyOnMissingTitle`. 
+- 6015FR2 is tested through `getShortScienceSearchURLEncodesSpecialCharacters`.
+
+#### Existing test cases relating to refactored code
+No existing tests relate to the functionality being added.
+
+#### Test results
+[Before on Windows](https://gist.github.com/stevensdavid/cbe7a6508a440166d5c973e816d52e89) and after on Windows](), [before on Mac](https://gist.github.com/stevensdavid/380866e8271494da92b8066ec876457d) and [after on Mac](https://gist.github.com/stevensdavid/4668ad872a0f3c5f074ea316679b18bc).
+
+New tests pass, and the unrelated failing test on MacOS still fails.
+
+#### Patch/fix
+`git diff 16409e3226d3fcae3dc820518794418286371740 issue/3`
+<details>
+<summary>Patch</summary>
+
+```patch
+diff --git a/src/main/java/org/jabref/gui/actions/StandardActions.java b/src/main/java/org/jabref/gui/actions/StandardActions.java
+index c1b7a2dfa..e8ee9ca41 100644
+--- a/src/main/java/org/jabref/gui/actions/StandardActions.java
++++ b/src/main/java/org/jabref/gui/actions/StandardActions.java
+@@ -33,6 +33,7 @@ public enum StandardActions implements Action {
+     SEND_AS_EMAIL(Localization.lang("Send as email"), IconTheme.JabRefIcons.EMAIL),
+     OPEN_EXTERNAL_FILE(Localization.lang("Open file"), IconTheme.JabRefIcons.FILE, KeyBinding.OPEN_FILE),
+     OPEN_URL(Localization.lang("Open URL or DOI"), IconTheme.JabRefIcons.WWW, KeyBinding.OPEN_URL_OR_DOI),
++    OPEN_SHORTSCIENCE(Localization.lang("Search ShortScience")),
+     MERGE_WITH_FETCHED_ENTRY(Localization.lang("Get BibTeX data from %0", "DOI/ISBN/...")),
+     ATTACH_FILE(Localization.lang("Attach file"), IconTheme.JabRefIcons.ATTACH_FILE),
+     PRIORITY(Localization.lang("Priority"), IconTheme.JabRefIcons.PRIORITY),
+diff --git a/src/main/java/org/jabref/gui/maintable/OpenShortScienceAction.java b/src/main/java/org/jabref/gui/maintable/OpenShortScienceAction.java
+new file mode 100644
+index 000000000..34c21a9ce
+--- /dev/null
++++ b/src/main/java/org/jabref/gui/maintable/OpenShortScienceAction.java
+@@ -0,0 +1,76 @@
++package org.jabref.gui.maintable;
++
++import java.io.IOException;
++import java.net.URISyntaxException;
++import java.util.List;
++import java.util.Optional;
++
++import javafx.beans.binding.BooleanExpression;
++
++import org.apache.http.client.utils.URIBuilder;
++import org.jabref.gui.DialogService;
++import org.jabref.gui.StateManager;
++import org.jabref.gui.actions.SimpleCommand;
++import org.jabref.gui.desktop.JabRefDesktop;
++import org.jabref.logic.l10n.Localization;
++import org.jabref.model.entry.BibEntry;
++import org.jabref.model.entry.field.StandardField;
++
++import static org.jabref.gui.actions.ActionHelper.isFieldSetForSelectedEntry;
++import static org.jabref.gui.actions.ActionHelper.needsEntriesSelected;
++
++
++public class OpenShortScienceAction extends SimpleCommand {
++    private final DialogService dialogService;
++    private final StateManager stateManager;
++    private static final String BASIC_SEARCH_URL = "https://www.shortscience.org/internalsearch";
++
++    public OpenShortScienceAction(DialogService dialogService, StateManager stateManager) {
++        this.dialogService = dialogService;
++        this.stateManager = stateManager;
++
++        BooleanExpression fieldIsSet = isFieldSetForSelectedEntry(StandardField.TITLE, stateManager);
++        this.executable.bind(needsEntriesSelected(1, stateManager).and(fieldIsSet));
++    }
++
++    @Override
++    public void execute() {
++        stateManager.getActiveDatabase().ifPresent(databaseContext -> {
++            final List<BibEntry> bibEntries = stateManager.getSelectedEntries();
++
++            if (bibEntries.size() != 1) {
++                dialogService.notify(Localization.lang("This operation requires exactly one item to be selected."));
++                return;
++            }
++            getShortScienceSearchURL(bibEntries.get(0)).ifPresent(url -> {
++                try {
++                    JabRefDesktop.openExternalViewer(databaseContext, url, StandardField.URL);
++                } catch (IOException ex) {
++                    dialogService.showErrorDialogAndWait(Localization.lang("Unable to open ShortScience."), ex);
++                }
++            });
++        });
++    }
++
++    /**
++     * Get a URL to the search results of ShortScience for the BibEntry's title
++     * @param entry The entry to search for. Expects TITLE to be set for successful return.
++     * @return The URL if it was successfully created
++     */
++    public static Optional<String> getShortScienceSearchURL(BibEntry entry) {
++        Optional<String> title = entry.getField(StandardField.TITLE);
++        if (!title.isPresent()) {
++            return Optional.empty();
++        }
++        URIBuilder uriBuilder;
++        try {
++            uriBuilder = new URIBuilder(BASIC_SEARCH_URL);
++        } catch (URISyntaxException e) {
++            // This should never be able to happen as it would require the field to be misconfigured.
++            throw new AssertionError("ShortScience URL is invalid.");
++        }
++        // Direct the user to the search results for the title.
++        uriBuilder.addParameter("q", title.get());
++        return Optional.of(uriBuilder.toString());
++    }
++}
+diff --git a/src/main/java/org/jabref/gui/maintable/RightClickMenu.java b/src/main/java/org/jabref/gui/maintable/RightClickMenu.java
+index 441c1698e..8937fcd83 100644
+--- a/src/main/java/org/jabref/gui/maintable/RightClickMenu.java
++++ b/src/main/java/org/jabref/gui/maintable/RightClickMenu.java
+@@ -63,6 +63,7 @@ public class RightClickMenu {
+         contextMenu.getItems().add(factory.createMenuItem(StandardActions.OPEN_FOLDER, new OpenFolderAction(dialogService, stateManager, preferencesService)));
+         contextMenu.getItems().add(factory.createMenuItem(StandardActions.OPEN_EXTERNAL_FILE, new OpenExternalFileAction(dialogService, stateManager, preferencesService)));
+         contextMenu.getItems().add(factory.createMenuItem(StandardActions.OPEN_URL, new OpenUrlAction(dialogService, stateManager)));
++        contextMenu.getItems().add(factory.createMenuItem(StandardActions.OPEN_SHORTSCIENCE, new OpenShortScienceAction(dialogService, stateManager)));
+ 
+         contextMenu.getItems().add(new SeparatorMenuItem());
+ 
+diff --git a/src/main/resources/l10n/JabRef_en.properties b/src/main/resources/l10n/JabRef_en.properties
+index 52d29e224..96af670ff 100644
+--- a/src/main/resources/l10n/JabRef_en.properties
++++ b/src/main/resources/l10n/JabRef_en.properties
+@@ -2114,3 +2114,6 @@ Optional=Optional
+ Required=Required
+ Entry\ type\ cannot\ be\ empty.\ Please\ enter\ a\ name.=Entry type cannot be empty. Please enter a name.
+ Field\ cannot\ be\ empty.\ Please\ enter\ a\ name.=Field cannot be empty. Please enter a name.
++
++Search\ ShortScience=Search ShortScience
++Unable\ to\ open\ ShortScience.=Unable to open ShortScience.
+diff --git a/src/test/java/org/jabref/gui/maintable/OpenShortScienceActionTest.java b/src/test/java/org/jabref/gui/maintable/OpenShortScienceActionTest.java
+new file mode 100644
+index 000000000..facf9cc95
+--- /dev/null
++++ b/src/test/java/org/jabref/gui/maintable/OpenShortScienceActionTest.java
+@@ -0,0 +1,56 @@
++package org.jabref.gui.maintable;
++
++import org.junit.jupiter.api.Test;
++
++import java.net.MalformedURLException;
++import java.net.URISyntaxException;
++import java.net.URL;
++import java.util.Optional;
++
++import org.jabref.model.entry.BibEntry;
++import org.jabref.model.entry.field.StandardField;
++
++import static org.jabref.gui.maintable.OpenShortScienceAction.getShortScienceSearchURL;
++import static org.junit.jupiter.api.Assertions.assertTrue;
++
++class OpenShortScienceActionTest {
++
++    /**
++     * Validates URL conformance to RFC2396. Does not perform complex checks such as opening connections.
++     */
++    private boolean urlIsValid(String url) {
++        try {
++            // This will throw on non-compliance to RFC2396.
++            new URL(url).toURI();
++            return true;
++        } catch (MalformedURLException | URISyntaxException e) {
++            return false;
++        }
++    }
++
++    @Test
++    void getShortScienceSearchURLEncodesSpecialCharacters() {
++        BibEntry entry = new BibEntry();
++        String rfc3986ReservedCharacters = "!*'();:@&=+$,/?#[]";
++        entry.setField(StandardField.TITLE, rfc3986ReservedCharacters);
++        Optional<String> url = getShortScienceSearchURL(entry);
++        assertTrue(url.isPresent() && urlIsValid(url.get()));
++    }
++
++    @Test
++    void getShortScienceSearchURLReturnsEmptyOnMissingTitle() {
++        BibEntry entry = new BibEntry();
++        assertTrue(getShortScienceSearchURL(entry).isEmpty());
++    }
++
++    @Test
++    void getShortScienceSearchURLLinksToSearchResults() {
++        BibEntry entry = new BibEntry();
++        // Take an arbitrary article name
++        String title = "JabRef bibliography management";
++        entry.setField(StandardField.TITLE, title);
++        Optional<String> url = getShortScienceSearchURL(entry);
++        // Expected behaviour is to link to the search results page, /internalsearch
++        assertTrue(url.isPresent() && url.get().equals("https://www.shortscience.org/internalsearch?q=JabRef+bibliography+management"));
++    }
++}
+
+```
+
+</details>
+The fix can be copied or linked to (git diff).
+
+[PR is open towards JabRef](https://github.com/JabRef/jabref/pull/6018) 
+
+Optional (point 4): the patch is clean.
+
+Optional (point 5): considered for acceptance (passes all automated checks).
+
+### Integrate BibSonomy #5888
+Title: Integrate BibSonomy #5888
 
 URL: https://github.com/JabRef/jabref/issues/5888
 
 Summary in one or two sentences
-* To integrate ShortSience.org that is a platform for post-publication and BibSonomy.org that is a tool to collect bibliopgrahic information.
+* To integrate BibSonomy.org which is a tool to collect bibliopgrahic information.
 
-### Requirements affected by functionality being refactored
+#### Requirements affected by functionality being refactored
 
 Optional (point 3): trace tests to requirements.
 
-### Existing test cases relating to refactored code
+#### Existing test cases relating to refactored code
 
-### Test results
+#### Test results
 
 Overall results with link to a copy or excerpt of the logs (before/after
 refactoring).
 
-### Patch/fix
+#### Patch/fix
+
+The fix can be copied or linked to (git diff).
+
+Optional (point 4): the patch is clean.
+
+Optional (point 5): considered for acceptance (passes all automated checks).
+
+### Keyboard shortcuts for data entry/editing [#6017](https://github.com/JabRef/jabref/issues/6017)
+Title: Keyboard shortcuts for data entry/editing #6017
+
+URL: https://github.com/JabRef/jabref/issues/6017
+
+Summary in one or two sentences
+* Add Emacs keyboard shortcuts when editing data in the program. This was implemented in previous versions 3.X.X but was removed in the project refactoring.
+
+#### Requirements affected by functionality being refactored
+
+- 6017FR1 *Toggle the use of Emacs key bindings**: The functionality to use the Emacs key bindings should be able to be toggled on and off.
+
+- 6017FR2 *Ctrl + F (move cursor right one step)*: Pressing the key combination Ctrl + F should move the cursor one step right when in a text-field.
+
+- 6017FR3 *Ctrl + B (move cursor left one step)*: Pressing the key combination Ctrl + B should move the cursor one step left when in a text-field.
+
+- 6017FR4 *Ctrl + D (delete character at cursor)*: Pressing the key combination Ctrl + D should remove the character to the right of the cursor when in a text-field.
+
+- 6017FR5 *Ctrl + A (move cursor to the beginning of the line)*: Pressing the key combination Ctrl + A should move the cursor to the beginning of the line when in a text-field.
+
+- 6017FR5 *Ctrl + E (move cursor to the end of the line)*: Pressing the key combination Ctrl + E should move the cursor to the end of the line when in a text-field.
+
+
+Optional (point 3): trace tests to requirements.
+
+#### Existing test cases relating to refactored code
+
+#### Test results
+
+Overall results with link to a copy or excerpt of the logs (before/after
+refactoring).
+
+#### Patch/fix
 
 The fix can be copied or linked to (git diff).
 
