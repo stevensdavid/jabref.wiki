@@ -20,7 +20,7 @@ There should be two ways of finding new BibSonomy entries:
 This feature seems closely related to the current *Web search* feature seen below:
 ![Web Search](BibSonomy_web_search.png)
 
-This could be taken advantage of by adding the BibSonomy search to the list of available search options:
+This could be taken advantage of by adding BibSonomy to the list of available search options:
 ![Add WS BibSonomy](BibSonomy_ws_add_bibson.png)
 
 #### Full Text and Tag search
