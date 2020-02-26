@@ -52,3 +52,10 @@ This part of the UI should also be able to utilize a feature that is currently i
 ![Search result](BibSonomy_ws_res.png)
 
 This functionality should be used to broadcast the result of the Direct Search and the Tag Cloud, especially if the proposed implementation of the Direct Search presented above is acted upon. If this where the case, already experienced users would have no problem understanding the added feature, as it would be so similar to the already existing options (Google Scholar, CiteSeerX, etc).
+
+## Export to BibSonomy and Deleting entries
+These two are handled simultaneously, since they are so closely related. This functionality could be implemented via right click, i.e. marking entries in the bibliography, and then right clicking to show a menu with options:
+![Export/Delete](BibSonomy_new_export.png)
+
+This makes more sense than having it as an option via the menu bar, which was how it was implemented in the plugin (Plugins --> BibSonomy --> Action):
+![Old export/delete](BibSonomy_export.png)
