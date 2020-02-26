@@ -40,6 +40,7 @@ It should be possible to search for new entries via:
   * Tags
 
 This is how this functionality was implemented previously:
+
 ![Search](BibSonomy_search.png)
 
 ### Tag cloud
@@ -51,6 +52,7 @@ There should be a list of tags which can be used to find new entries, based on t
   * A group the user is a part of
 
 This is how the functionality was implemented before. It was also possible to reload the tag cloud by using the *Refresh* button:
+
 ![Tag cloud](BibSonomy_tag_cloud.png)
 
 ### Filter found entries
