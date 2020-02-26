@@ -46,7 +46,7 @@ There really isn't a large need to change much in terms of the cloud presentatio
 ![Old Tag Cloud](BibSonomy_tag_cloud.png)
 
  The plugin seems to have implemented the Tag Cloud as a SidePaneComponent, which would still be a valid solution. The possibility to toggle the Tag Cloud could be implemented in the main menu bar:
- ![Toggle Cloud](BibSonomy_toggle_tag_cloud.png) 
+ ![Toggle Cloud](BibSonomy_toggle_tag_cloud.png)
 
  One thing that may be worth to consider is to move the option of how the Tag Cloud is ordered from the BibSonomy Settings, to this view instead. The new UI would look similar to this (with the second dropdown being optional):
  ![Tag Cloud Mock](BibSonomy_tag_cloud_mock.png)
@@ -61,7 +61,7 @@ This functionality should be used to broadcast the result of the Direct Search a
 These two are handled simultaneously, since they are so closely related. This functionality could be implemented via right click, i.e. marking entries in the bibliography, and then right clicking to show a menu with options:
 ![Export/Delete](BibSonomy_export_delete.png)
 
-This makes more sense than having it as an option via the menu bar, which was how it was implemented in the plugin (Plugins --> BibSonomy --> Action):
+This makes more sense than having it as an option via the menu bar, which was how it was implemented in the plugin (Plugins &rarr; BibSonomy &rarr; Action):
 ![Old export/delete](BibSonomy_export.png)
 
 ## Synchronize and Download documents
