@@ -1,12 +1,10 @@
 # GUI Requirements
 
-#### Settings
+## Settings
 The following settings should be available to alter for the user:
   * Credentials:
-    * Username to BibSonomy
+    * Setting the username to BibSonomy
     * Setting the API key to BibSonomy
-      * Can be found [here](http://www.bibsonomy.org/settings?seltab=2) if logged in
-      * Should be possible to store the key
   * Tag Cloud:
     * Set the number of Tags shown in the Tag cloud
     * Set ordering inside the Tag Cloud
@@ -22,31 +20,29 @@ The following settings should be available to alter for the user:
       * Update Tags on startup
       * Upload documents on export
       * Download documents on import
-  * Defafult visibility
+  * Default visibility
     * Private - The entries are only available to the user
     * Public - The entries are available to all users
   * Extra fields
     * All the BibTeX fields which should be visible on the Extra tab in the entry editor of JabRef
 
 This is how the old version presented the settings:
-
 ![Settings](BibSonomy_settings.png)
 
-#### Fetching new entries
+## Fetching new entries
 It should be possible to find new bibliographical entries to the user's collection. These new entries can be found in 2 ways:
   * Direct Search
   * The Tag Cloud
 
-## Direct Search
+### Direct Search
 It should be possible to search for new entries via:
   * Full text
   * Tags
 
-This is how this functionality was implemented previously(where "Full text" can be excahanged for "Tag" in a dropdown menu):
-
+This is how this functionality was implemented previously:
 ![Search](BibSonomy_search.png)
 
-## Tag cloud
+### Tag cloud
 There should be a list of tags which can be used to find new entries, based on the mode used, as well as the option set in the Settings(see Settings header):
  * User mode
       * The specific User
@@ -56,23 +52,23 @@ There should be a list of tags which can be used to find new entries, based on t
     * Fetch public tags
 
 This is how the functionality was implemented before. It was also possible to reload the tag cloud by using the *Refresh* button:
-
 ![Tag cloud](BibSonomy_tag_cloud.png)
 
-## Filter found entries
+### Filter found entries
 The above mentioned actions(Tag Cloud and Direct Search), finds a collection of new entries to the user. All of these should be presented to the user, where the following information should be presented:
   * Checkbox for selecting/deselecting the entry ("Keep" in the old version)
-  * Bibliographical data
+  * Bibliographical data, for example:
     * Author
     * Title
-    * Etc
+    * Year
+    * Bibtexkey
 
 The following actions should be possible to take:
   * Select all entries
   * Deselect all entries
   * Deselect all duplicates
   * Delete entry
-  * Generate key option
+  * Generate (BibTeX)key option
   * Save all selected entries
   * Stop querying the BibSonomy API
   * Cancel the search
@@ -80,5 +76,37 @@ The following actions should be possible to take:
     * Extra information about the currently selected page
 
 This is how the old functionality was presented:
-
 ![Found entries](BibSonomy_found_entries.png)
+
+## Exporting to BibSonomy
+It should be possible to export the entries to BibSonomy.
+
+The previous version implemented the functionality like this:
+![Export](BibSonomy_export.png)
+
+## Deleting entries
+It should be possible to delete entries from the users own BibSonomy publication collection.
+
+The previous version implemented the functionality like this:
+![Delete](BibSonomy_delete_entries.png)
+
+## Synchronize
+It should be possible to synchronize local and remote BibTeX entries. If there is any differences it should be possible to solve the conflict.
+
+The previous version implemented the synchronization functionality like this:
+![Sync](BibSonomy_sync.png)
+
+And the conflict resolution like this:
+![Sync](BibSonomy_sync_conflict.png)
+
+## Private documents
+It should be possible for the user to download his/her documents.
+
+The previous version implemented the functionality like this:
+![Export](BibSonomy_export.png)
+
+## Proxy settings
+It should be possible to access BibSonomy via a proxy.
+
+The previous version implemented this functionality via the same method that JabRef in itself implements it, by using the following command when starting up JabRef:
+`java -Dhttp.proxyHost="hostname" -Dhttp.proxyPort="portnumber"`
