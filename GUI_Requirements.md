@@ -63,7 +63,7 @@ The following actions should be possible to take:
   * Deselecting entries
   * Deselecting duplicates
   * Delete entry
-  * Generate (BibTeX)key option
+  * Generate (BibTeX)key
   * Import selected entries
   * Stop querying the BibSonomy API
   * Cancel the search
