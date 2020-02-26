@@ -61,7 +61,8 @@ Optional (point 2): relation to design pattern(s).
 ## Selected issue(s)
 
 ### Integrate ShortScience #6015
-Title: Integrate ShortScience #6015
+<details>
+<summary>Title: Integrate ShortScience #6015</summary>
 
 URL: https://github.com/JabRef/jabref/issues/6015
 
@@ -352,9 +353,11 @@ The fix can be copied or linked to (git diff).
 Optional (point 4): the patch is clean.
 
 Optional (point 5): considered for acceptance (passes all automated checks).
+</details>
 
 ### Integrate BibSonomy #5888
-Title: Integrate BibSonomy #5888
+<details>
+<summary>Title: Integrate BibSonomy #5888</summary>
 
 URL: https://github.com/JabRef/jabref/issues/5888
 
@@ -380,8 +383,11 @@ Optional (point 4): the patch is clean.
 
 Optional (point 5): considered for acceptance (passes all automated checks).
 
+</details>
+
 ### Keyboard shortcuts for data entry/editing [#6017](https://github.com/JabRef/jabref/issues/6017)
-Title: Keyboard shortcuts for data entry/editing #6017
+<details>
+<summary>Title: Keyboard shortcuts for data entry/editing #6017</summary>
 
 URL: https://github.com/JabRef/jabref/issues/6017
 
@@ -414,6 +420,7 @@ There are no existing test cases relating to refactored code since this is new f
 [Before on Windows](https://gist.github.com/stevensdavid/cbe7a6508a440166d5c973e816d52e89)  
 [Before on Mac](https://gist.github.com/stevensdavid/380866e8271494da92b8066ec876457d)
 
+
 #### Patch/fix
 
 The fix can be copied or linked to (git diff).
@@ -421,6 +428,8 @@ The fix can be copied or linked to (git diff).
 Optional (point 4): the patch is clean.
 
 Optional (point 5): considered for acceptance (passes all automated checks).
+
+</details>
 
 ## Effort spent
 
