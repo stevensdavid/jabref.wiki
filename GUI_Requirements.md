@@ -43,13 +43,12 @@ This is how this functionality was implemented previously:
 ![Search](BibSonomy_search.png)
 
 ### Tag cloud
-There should be a list of tags which can be used to find new entries, based on the mode used, as well as the option set in the Settings(see Settings header):
+There should be a list of tags which can be used to find new entries, based on the mode used:
  * User mode
-      * The specific User
-      * All local users
-      * A group the user is a part of
+  * Tags from the Users private collection
  * World mode
-    * Fetch public tags
+  * All users
+  * A group the user is a part of
 
 This is how the functionality was implemented before. It was also possible to reload the tag cloud by using the *Refresh* button:
 ![Tag cloud](BibSonomy_tag_cloud.png)
