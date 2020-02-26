@@ -296,6 +296,19 @@ Summary in one or two sentences
 
 #### Requirements affected by functionality being refactored
 
+- 6017FR1 *Toggle the use of Emacs key bindings**: The functionality to use the Emacs key bindings should be able to be toggled on and off.
+
+- 6017FR2 *Ctrl + F (move cursor right one step)*: Pressing the key combination Ctrl + F should move the cursor one step right when in a text-field.
+
+- 6017FR3 *Ctrl + B (move cursor left one step)*: Pressing the key combination Ctrl + B should move the cursor one step left when in a text-field.
+
+- 6017FR4 *Ctrl + D (delete character at cursor)*: Pressing the key combination Ctrl + D should remove the character to the right of the cursor when in a text-field.
+
+- 6017FR5 *Ctrl + A (move cursor to the beginning of the line)*: Pressing the key combination Ctrl + A should move the cursor to the beginning of the line when in a text-field.
+
+- 6017FR5 *Ctrl + E (move cursor to the end of the line)*: Pressing the key combination Ctrl + E should move the cursor to the end of the line when in a text-field.
+
+
 Optional (point 3): trace tests to requirements.
 
 #### Existing test cases relating to refactored code
