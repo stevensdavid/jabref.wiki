@@ -69,9 +69,9 @@ Like the previous entry, these two are quite similar as well, and will be handle
 ![Sync and Download](BibSonomy_sync_download.png)
 
 ### Synchronize conflict resolution
-The method used by the plugin should suffice:
+I have not been able to find a component in the current version of JabRef where this functionality could be incorporated as seamlessly as the others. Mimicking the method used by the plugin should suffice though:
 ![Sync](BibSonomy_sync_conflict.png)
 
 ## Proxy Settings
-Currently the proxy settings can be configured via Options --> Preferences --> Advanced --> Network for JabRef. This should stay the same, but also apply to all the actions taken concerning BibSonomy.
+Currently the proxy settings can be configured via Options &rarr; Preferences &rarr; Advanced &rarr; Network for JabRef. This should stay the same, but also apply to all the actions taken concerning BibSonomy.
 ![Proxy](BibSonomy_proxy.png)
