@@ -48,8 +48,8 @@ There should be a list of tags which can be used to find new entries, based on t
  * User mode
     * Tags from the Users private collection
  * World mode
-    * All users
-    * A group the user is a part of
+    * Tags from all users
+    * Tags from groups the user is a part of
 
 This is how the functionality was implemented before. It was also possible to reload the tag cloud by using the *Refresh* button:
 
