@@ -1,5 +1,19 @@
-# GUI Requirements
+Table of Contents
+=================
 
+   * [GUI Requirements](#gui-requirements)
+      * [Settings](#settings)
+      * [Fetching new entries](#fetching-new-entries)
+         * [Direct Search](#direct-search)
+         * [Tag cloud](#tag-cloud)
+         * [Filter found entries](#filter-found-entries)
+      * [Exporting to BibSonomy](#exporting-to-bibsonomy)
+      * [Deleting entries](#deleting-entries)
+      * [Synchronize](#synchronize)
+      * [Private documents](#private-documents)
+      * [Proxy settings](#proxy-settings)
+
+# GUI Requirements
 ## Settings
 The following settings should be available to alter for the user:
   * Credentials:
