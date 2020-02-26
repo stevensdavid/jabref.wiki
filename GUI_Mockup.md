@@ -75,3 +75,10 @@ I have not been able to find a component in the current version of JabRef where 
 ## Proxy Settings
 Currently the proxy settings can be configured via Options &rarr; Preferences &rarr; Advanced &rarr; Network for JabRef. This should stay the same, but also apply to all the actions taken concerning BibSonomy.
 ![Proxy](BibSonomy_proxy.png)
+
+## Test-Credentials
+> Proposal is to restrict the number of interactions with the test key and then guide the user to the preferences to set a BibSonomy key.
+Discuss the UI mockups with the dev team
+
+The solution presented above seems to be reasonable. The user could be shown the following message when trying to use BibSonomy features with test credentials:
+![Test Credentials](BibSonomy_credentials.png)
