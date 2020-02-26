@@ -1,4 +1,26 @@
-# Report for assignment 4
+<h1>Report for assignment 4</h1>
+
+1. [Project](#project)
+2. [Onboarding experience](#onboarding-experience)
+3. [UML class diagram and its description](#uml-class-diagram-and-its-description)
+4. [Selected issue(s)](#selected-issues)
+   1. [Integrate ShortScience #6015](#integrate-shortscience-6015)
+      1. [Requirements affected by functionality being refactored](#requirements-affected-by-functionality-being-refactored)
+      2. [Existing test cases relating to refactored code](#existing-test-cases-relating-to-refactored-code)
+      3. [Test results](#test-results)
+      4. [Patch/fix](#patchfix)
+   2. [Integrate BibSonomy #5888](#integrate-bibsonomy-5888)
+      1. [Requirements affected by functionality being refactored](#requirements-affected-by-functionality-being-refactored-1)
+      2. [Existing test cases relating to refactored code](#existing-test-cases-relating-to-refactored-code-1)
+      3. [Test results](#test-results-1)
+      4. [Patch/fix](#patchfix-1)
+   3. [Keyboard shortcuts for data entry/editing #6017](#keyboard-shortcuts-for-data-entryediting-6017)
+      1. [Requirements affected by functionality being refactored](#requirements-affected-by-functionality-being-refactored-2)
+      2. [Existing test cases relating to refactored code](#existing-test-cases-relating-to-refactored-code-2)
+      3. [Test results](#test-results-2)
+      4. [Patch/fix](#patchfix-2)
+5. [Effort spent](#effort-spent)
+6. [Overall experience](#overall-experience)
 
 ## Project
 
@@ -62,7 +84,79 @@ No existing tests relate to the functionality being added.
 
 New tests pass, and the unrelated failing test on MacOS still fails.
 
+<details>
+<summary>3 new tests have been added</summary>
+
+```patch
+diff --git a/src/test/java/org/jabref/gui/maintable/OpenShortScienceActionTest.java b/src/test/java/org/jabref/gui/maintable/OpenShortScienceActionTest.java
+new file mode 100644
+index 000000000..facf9cc95
+--- /dev/null
++++ b/src/test/java/org/jabref/gui/maintable/OpenShortScienceActionTest.java
+@@ -0,0 +1,56 @@
++package org.jabref.gui.maintable;
++
++import org.junit.jupiter.api.Test;
++
++import java.net.MalformedURLException;
++import java.net.URISyntaxException;
++import java.net.URL;
++import java.util.Optional;
++
++import org.jabref.model.entry.BibEntry;
++import org.jabref.model.entry.field.StandardField;
++
++import static org.jabref.gui.maintable.OpenShortScienceAction.getShortScienceSearchURL;
++import static org.junit.jupiter.api.Assertions.assertTrue;
++
++class OpenShortScienceActionTest {
++
++    /**
++     * Validates URL conformance to RFC2396. Does not perform complex checks such as opening connections.
++     */
++    private boolean urlIsValid(String url) {
++        try {
++            // This will throw on non-compliance to RFC2396.
++            new URL(url).toURI();
++            return true;
++        } catch (MalformedURLException | URISyntaxException e) {
++            return false;
++        }
++    }
++
++    @Test
++    void getShortScienceSearchURLEncodesSpecialCharacters() {
++        BibEntry entry = new BibEntry();
++        String rfc3986ReservedCharacters = "!*'();:@&=+$,/?#[]";
++        entry.setField(StandardField.TITLE, rfc3986ReservedCharacters);
++        Optional<String> url = getShortScienceSearchURL(entry);
++        assertTrue(url.isPresent() && urlIsValid(url.get()));
++    }
++
++    @Test
++    void getShortScienceSearchURLReturnsEmptyOnMissingTitle() {
++        BibEntry entry = new BibEntry();
++        assertTrue(getShortScienceSearchURL(entry).isEmpty());
++    }
++
++    @Test
++    void getShortScienceSearchURLLinksToSearchResults() {
++        BibEntry entry = new BibEntry();
++        // Take an arbitrary article name
++        String title = "JabRef bibliography management";
++        entry.setField(StandardField.TITLE, title);
++        Optional<String> url = getShortScienceSearchURL(entry);
++        // Expected behaviour is to link to the search results page, /internalsearch
++        assertTrue(url.isPresent() && url.get().equals("https://www.shortscience.org/internalsearch?q=JabRef+bibliography+management"));
++    }
++}
+```
+
+</details>
+
 #### Patch/fix
+The solution consists of a new class, `OpenShortScienceAction`, and some integration in various methods.
+![UML Diagram](uml_shortscience.png)
 `git diff 16409e3226d3fcae3dc820518794418286371740 issue/3`
 <details>
 <summary>Patch</summary>
