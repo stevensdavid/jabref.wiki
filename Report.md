@@ -265,7 +265,7 @@ Title: Integrate BibSonomy #5888
 URL: https://github.com/JabRef/jabref/issues/5888
 
 Summary in one or two sentences
-* To integrate BibSonomy.org which is a tool to collect bibliopgrahic information.
+* To integrate BibSonomy.org which is a tool to collect bibliographic information.
 
 #### Requirements affected by functionality being refactored
 
@@ -313,10 +313,12 @@ Optional (point 3): trace tests to requirements.
 
 #### Existing test cases relating to refactored code
 
+There are no existing test cases relating to refactored code since this is new functionality.
+
 #### Test results
 
-Overall results with link to a copy or excerpt of the logs (before/after
-refactoring).
+[Before on Windows](https://gist.github.com/stevensdavid/cbe7a6508a440166d5c973e816d52e89)  
+[Before on Mac](https://gist.github.com/stevensdavid/380866e8271494da92b8066ec876457d)
 
 #### Patch/fix
 
