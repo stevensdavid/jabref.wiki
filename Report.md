@@ -38,25 +38,53 @@ Optional (point 2): relation to design pattern(s).
 
 ## Selected issue(s)
 
-Title: Integrate ShortSicence and BibSonomy #5888
+### Integrate ShortScience #6015
+Title: Integrate ShortScience #6015
 
-URL: https://github.com/JabRef/jabref/issues/5888
+URL: https://github.com/JabRef/jabref/issues/6015
 
 Summary in one or two sentences
-* To integrate ShortSience.org that is a platform for post-publication and BibSonomy.org that is a tool to collect bibliopgrahic information.
+* To integrate ShortScience which is a web page that provides user written summaries of papers.
 
-### Requirements affected by functionality being refactored
+#### Requirements affected by functionality being refactored
 
 Optional (point 3): trace tests to requirements.
 
-### Existing test cases relating to refactored code
+#### Existing test cases relating to refactored code
 
-### Test results
+#### Test results
 
 Overall results with link to a copy or excerpt of the logs (before/after
 refactoring).
 
-### Patch/fix
+#### Patch/fix
+
+The fix can be copied or linked to (git diff).
+
+Optional (point 4): the patch is clean.
+
+Optional (point 5): considered for acceptance (passes all automated checks).
+
+### Integrate BibSonomy #5888
+Title: Integrate BibSonomy #5888
+
+URL: https://github.com/JabRef/jabref/issues/5888
+
+Summary in one or two sentences
+* To integrate BibSonomy.org which is a tool to collect bibliopgrahic information.
+
+#### Requirements affected by functionality being refactored
+
+Optional (point 3): trace tests to requirements.
+
+#### Existing test cases relating to refactored code
+
+#### Test results
+
+Overall results with link to a copy or excerpt of the logs (before/after
+refactoring).
+
+#### Patch/fix
 
 The fix can be copied or linked to (git diff).
 
