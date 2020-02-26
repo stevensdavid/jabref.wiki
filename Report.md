@@ -92,6 +92,33 @@ Optional (point 4): the patch is clean.
 
 Optional (point 5): considered for acceptance (passes all automated checks).
 
+### Keyboard shortcuts for data entry/editing [#6017](https://github.com/JabRef/jabref/issues/6017)
+Title: Keyboard shortcuts for data entry/editing #6017
+
+URL: https://github.com/JabRef/jabref/issues/6017
+
+Summary in one or two sentences
+* Add Emacs keyboard shortcuts when editing data in the program. This was implemented in previous versions 3.X.X but was removed in the project refactoring.
+
+#### Requirements affected by functionality being refactored
+
+Optional (point 3): trace tests to requirements.
+
+#### Existing test cases relating to refactored code
+
+#### Test results
+
+Overall results with link to a copy or excerpt of the logs (before/after
+refactoring).
+
+#### Patch/fix
+
+The fix can be copied or linked to (git diff).
+
+Optional (point 4): the patch is clean.
+
+Optional (point 5): considered for acceptance (passes all automated checks).
+
 ## Effort spent
 
 For each team member, how much time was spent in
