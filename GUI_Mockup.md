@@ -55,10 +55,18 @@ This functionality should be used to broadcast the result of the Direct Search a
 
 ## Export to BibSonomy and Deleting entries
 These two are handled simultaneously, since they are so closely related. This functionality could be implemented via right click, i.e. marking entries in the bibliography, and then right clicking to show a menu with options:
-![Export/Delete](BibSonomy_new_export.png)
+![Export/Delete](BibSonomy_export_delete.png)
 
 This makes more sense than having it as an option via the menu bar, which was how it was implemented in the plugin (Plugins --> BibSonomy --> Action):
 ![Old export/delete](BibSonomy_export.png)
+
+## Synchronize and Download documents
+Like the previous entry, these two are quite similar as well, and will be handled at the same time. Since these two actions are global, i.e. acts on all entries, and not only selected entries (as export and delete), we want to distinguish this functionality from those actions. This could be implemented in the main menu bar:
+![Sync and Download](BibSonomy_sync_download.png)
+
+### Synchronize conflict resolution
+The method used by the plugin should suffice:
+![Sync](BibSonomy_sync_conflict.png)
 
 ## Proxy Settings
 Currently the proxy settings can be configured via Options --> Preferences --> Advanced --> Network for JabRef. This should stay the same, but also apply to all the actions taken concerning BibSonomy.
