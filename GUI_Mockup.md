@@ -32,7 +32,7 @@ A similar solution could be incorporated in one of 2 ways:
   * Would look something like this:
     * ![Tag Search](BibSonomy_ws_full_text.png)
     * ![Tag Search](BibSonomy_ws_tags.png)
-2. Keeping the BibSonomy search option as presented above, and adding a new dropdown list where the user can specify which of the methods should be used.
+2. Keeping the BibSonomy search option as presented above, and adding a second dropdown list where the user can specify which of the methods should be used.
   * This one is probably preferred to the first one.
   * Could be implemented in a similar way to the old plugin:
     * ![Old search](BibSonomy_search.png)
