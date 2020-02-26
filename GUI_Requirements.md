@@ -56,25 +56,18 @@ This is how the functionality was implemented before. It was also possible to re
 ![Tag cloud](BibSonomy_tag_cloud.png)
 
 ### Filter found entries
-The above mentioned actions(Tag Cloud and Direct Search), finds a collection of new entries to the user. All of these should be presented to the user, where the following information should be presented:
-  * Checkbox for selecting/deselecting the entry ("Keep" in the old version)
-  * Bibliographical data, for example:
-    * Author
-    * Title
-    * Year
-    * Bibtexkey
+The above mentioned actions(Tag Cloud and Direct Search), fetches a collection of new entries to the user. All of these should be presented to the user in some way.
 
 The following actions should be possible to take:
-  * Select all entries
-  * Deselect all entries
-  * Deselect all duplicates
+  * Selecting entries
+  * Deselecting entries
+  * Deselecting duplicates
   * Delete entry
   * Generate (BibTeX)key option
-  * Save all selected entries
+  * Import selected entries
   * Stop querying the BibSonomy API
   * Cancel the search
-  * Help
-    * Extra information about the currently selected page
+  * Display extra information about the currently selected page
 
 This is how the old functionality was presented:
 ![Found entries](BibSonomy_found_entries.png)
