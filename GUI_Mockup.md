@@ -46,7 +46,7 @@ There really isn't a large need to change much in terms of the cloud presentatio
 ![Old Tag Cloud](BibSonomy_tag_cloud.png)
 
  The plugin seems to have implemented the Tag Cloud as a SidePaneComponent, which would still be a valid solution. One thing that may be worth to consider is to move the option of how the Tag Cloud is ordered from the BibSonomy Settings, to this view instead. The new UI would look similar to this (with the second dropdown being optional):
- ![Tag Cloud Mock](BibSonomy_tag_cloud_mock.png) Fix this picture
+ ![Tag Cloud Mock](BibSonomy_tag_cloud_mock.png)
 
 ### Filter found entries
 This part of the UI should also be able to utilize a feature that is currently implemented in the current version of JabRef. When using the *Web Search* functionality, with for example CiteSeerX, this window presents the result of that search:
