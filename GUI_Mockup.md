@@ -1,5 +1,20 @@
-# Mockup
+Table of Contents
+=================
 
+   * [Mockup](#mockup)
+      * [Settings](#settings)
+      * [Fetching new entries](#fetching-new-entries)
+         * [Direct Search](#direct-search)
+            * [Full Text and Tag search](#full-text-and-tag-search)
+         * [Tag cloud](#tag-cloud)
+         * [Filter found entries](#filter-found-entries)
+      * [Export to BibSonomy and Deleting entries](#export-to-bibsonomy-and-deleting-entries)
+      * [Synchronize and Download documents](#synchronize-and-download-documents)
+         * [Synchronize conflict resolution](#synchronize-conflict-resolution)
+      * [Proxy Settings](#proxy-settings)
+      * [Test-Credentials](#test-credentials)
+
+# Mockup
 ## Settings
 This is the current settings window for JabRef:
 ![Settings](BibSonomy_new_settings.png)
