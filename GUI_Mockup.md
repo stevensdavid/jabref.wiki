@@ -36,3 +36,13 @@ A similar solution could be incorporated in one of 2 ways:
   * This one is probably preferred to the first one.
   * Could be implemented in a similar way to the old plugin:
     * ![Old search](BibSonomy_search.png)
+
+### Tag cloud
+This functionality is based on the tag cloud which can be found on the BibSonomy website. It looks like this:
+![Web Tags](BibSonomy_web_tag.png)
+
+There really isn't a large need to change much in terms of the cloud presentation from the old plugin, as it mimics the website quite sufficiently:
+![Old Tag Cloud](BibSonomy_tag_cloud.png)
+
+ The plugin seems to have implemented the Tag Cloud as a SidePaneComponent, which would still be a valid solution. One thing that may be worth to consider is to move the option of how the Tag Cloud is ordered from the BibSonomy Settings, to this view instead. The new UI would look similar to this (with the second dropdown being optional):
+ ![Tag Cloud Mock](BibSonomy_tag_cloud_mock.png) Fix this picture
