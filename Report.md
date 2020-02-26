@@ -27,7 +27,7 @@ for each project, along with reason(s) why you changed to a different one.
 > How well do examples and tests run on your system(s)?
 * All tests concluded without errors on Linux and Windows, while one single test failed on mac. 
 
-We also investigated a number of other projects, but other main contestors to Jabref was Zulip and Youtube-dl. Zulip was discarded, since it was not possible to run it locally, while Youtube-dl was deemed a bit too unstructured in it's dealings with issues (a lot of them where requests from users). 
+We also investigated a number of other projects, but other main contestors to Jabref was Zulip and Youtube-dl. Zulip was discarded, since it was not possible to run it locally, while Youtube-dl was deemed a bit too unstructured in it's dealings with issues (a lot of them were requests from users). 
 
 
 ## UML class diagram and its description
@@ -265,7 +265,7 @@ Title: Integrate BibSonomy #5888
 URL: https://github.com/JabRef/jabref/issues/5888
 
 Summary in one or two sentences
-* To integrate BibSonomy.org which is a tool to collect bibliopgrahic information.
+* To integrate BibSonomy.org which is a tool to collect bibliographic information.
 
 #### Requirements affected by functionality being refactored
 
@@ -313,10 +313,12 @@ Optional (point 3): trace tests to requirements.
 
 #### Existing test cases relating to refactored code
 
+There are no existing test cases relating to refactored code since this is new functionality.
+
 #### Test results
 
-Overall results with link to a copy or excerpt of the logs (before/after
-refactoring).
+[Before on Windows](https://gist.github.com/stevensdavid/cbe7a6508a440166d5c973e816d52e89)  
+[Before on Mac](https://gist.github.com/stevensdavid/380866e8271494da92b8066ec876457d)
 
 #### Patch/fix
 
