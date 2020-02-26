@@ -59,3 +59,7 @@ These two are handled simultaneously, since they are so closely related. This fu
 
 This makes more sense than having it as an option via the menu bar, which was how it was implemented in the plugin (Plugins --> BibSonomy --> Action):
 ![Old export/delete](BibSonomy_export.png)
+
+## Proxy Settings
+Currently the proxy settings can be configured via Options --> Preferences --> Advanced --> Network. This should stay the same, but apply to all the actions taken concerning BibSonomy.
+![Proxy](BibSonomy_proxy.png)
