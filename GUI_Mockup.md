@@ -78,3 +78,7 @@ Currently the proxy settings can be configured via Options &rarr; Preferences &r
 
 The solution presented above seems to be reasonable. The user could be shown the following message when trying to use BibSonomy features with test credentials:
 ![Test Credentials](BibSonomy_credentials.png)
+
+* *Login* would take the user to the BibSonomy settings, where they can supply their login details
+* *Sign up* would open the users browser and visit `https://www.bibsonomy.org/register`
+* *Cancel* would bring the user back to the state they were previously in
