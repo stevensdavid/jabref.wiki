@@ -27,7 +27,7 @@ for each project, along with reason(s) why you changed to a different one.
 > How well do examples and tests run on your system(s)?
 * All tests concluded without errors on Linux and Windows, while one single test failed on mac. 
 
-We also investigated a number of other projects, but other main contestors to Jabref was Zulip and Youtube-dl. Zulip was discarded, since it was not possible to run it locally, while Youtube-dl was deemed a bit too unstructured in it's dealings with issues (a lot of them where requests from users). 
+We also investigated a number of other projects, but other main contestors to Jabref was Zulip and Youtube-dl. Zulip was discarded, since it was not possible to run it locally, while Youtube-dl was deemed a bit too unstructured in it's dealings with issues (a lot of them were requests from users). 
 
 
 ## UML class diagram and its description
