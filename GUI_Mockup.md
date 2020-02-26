@@ -19,6 +19,20 @@ There should be two ways of finding new BibSonomy entries:
 This feature seems closely related to the current *Web search* feature seen below:
 ![Web Search](BibSonomy_web_search.png)
 
-This could be taken advantage of by adding the BibSonomy search to the list of available search
+This could be taken advantage of by adding the BibSonomy search to the list of available search:
+![Add WS BibSonomy](BibSonomy_ws_add_bibson.png)
 
-![Add WS BibSonomy](BibSonomy_ws_add_bibson.png) 
+#### Full Text and Tag search
+There should be functionality for searching for *Full Text* and *Tags*. The old implementation:
+![Old Search](BibSonomy_search.png)
+
+A similar solution could be incorporated in one of 2 ways:
+1. Adding separate entries to the *Web Search*
+  * This solution is perhaps a bit adhoc, and won't scale well with added functionality from BibSonomy (added methods of searching for example)
+  * Would look something like this:
+    * ![Tag Search](BibSonomy_ws_full_text.png)
+    * ![Tag Search](BibSonomy_ws_tags.png)
+2. Keeping the BibSonomy search option as presented above, and adding a new dropdown list where the user can specify which of the methods should be used.
+  * This one is probably preferred to the first one.
+  * Could be implemented in a similar way to the old plugin:
+    * ![Old search](BibSonomy_search.png)
