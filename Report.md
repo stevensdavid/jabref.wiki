@@ -1,31 +1,31 @@
 <h1>Report for assignment 4</h1>
 
-1. [Project](#project)
-2. [Onboarding experience](#onboarding-experience)
-3. [UML class diagram and its description](#uml-class-diagram-and-its-description)
-4. [Selected issue(s)](#selected-issues)
-   1. [Integrate ShortScience #6015](#integrate-shortscience-6015)
-      1. [Requirements affected by functionality being refactored](#requirements-affected-by-functionality-being-refactored)
-      2. [Existing test cases relating to refactored code](#existing-test-cases-relating-to-refactored-code)
-      3. [Test results](#test-results)
-      4. [Patch/fix](#patchfix)
-   2. [Integrate BibSonomy #5888](#integrate-bibsonomy-5888)
-      1. [Requirements affected by functionality being refactored](#requirements-affected-by-functionality-being-refactored-1)
-      2. [Existing test cases relating to refactored code](#existing-test-cases-relating-to-refactored-code-1)
-      3. [Test results](#test-results-1)
-      4. [Patch/fix](#patchfix-1)
-   3. [Keyboard shortcuts for data entry/editing #6017](#keyboard-shortcuts-for-data-entryediting-6017)
-      1. [Requirements affected by functionality being refactored](#requirements-affected-by-functionality-being-refactored-2)
-      2. [Existing test cases relating to refactored code](#existing-test-cases-relating-to-refactored-code-2)
-      3. [Test results](#test-results-2)
-      4. [Patch/fix](#patchfix-2)
-5. [Effort spent](#effort-spent)
-   1. [David](#david)
-   2. [Felix](#felix)
-   3. [Kristoffer](#kristoffer)
-   4. [Meng-Jin](#meng-jin)
-   5. [Tommy](#tommy)
-6. [Overall experience](#overall-experience)
+- [Project](#project)
+- [Onboarding experience](#onboarding-experience)
+- [UML class diagram and its description](#uml-class-diagram-and-its-description)
+- [Selected issue(s)](#selected-issues)
+  - [Integrate ShortScience #6015](#integrate-shortscience-6015)
+    - [Requirements affected by functionality being refactored](#requirements-affected-by-functionality-being-refactored)
+    - [Existing test cases relating to refactored code](#existing-test-cases-relating-to-refactored-code)
+    - [Test results](#test-results)
+    - [Patch/fix](#patchfix)
+  - [Integrate BibSonomy #5888](#integrate-bibsonomy-5888)
+    - [Requirements affected by functionality being refactored](#requirements-affected-by-functionality-being-refactored-1)
+    - [Existing test cases relating to refactored code](#existing-test-cases-relating-to-refactored-code-1)
+    - [Test results](#test-results-1)
+    - [Patch/fix](#patchfix-1)
+  - [Keyboard shortcuts for data entry/editing #6017](#keyboard-shortcuts-for-data-entryediting-6017)
+    - [Requirements affected by functionality being refactored](#requirements-affected-by-functionality-being-refactored-2)
+    - [Existing test cases relating to refactored code](#existing-test-cases-relating-to-refactored-code-2)
+    - [Test results](#test-results-2)
+    - [Patch/fix](#patchfix-2)
+- [Effort spent](#effort-spent)
+  - [David](#david)
+  - [Felix](#felix)
+  - [Kristoffer](#kristoffer)
+  - [Meng-Jin](#meng-jin)
+  - [Tommy](#tommy)
+- [Overall experience](#overall-experience)
 
 ## Project
 
@@ -461,18 +461,37 @@ Summary in one or two sentences
 
 #### Requirements affected by functionality being refactored
 
-- 6017FR1 *Toggle the use of Emacs key bindings**: The functionality to use the Emacs key bindings should be able to be toggled on and off.
+- 6017FR01 *Toggle the use of Emacs key bindings**: The functionality to use the Emacs key bindings should be able to be toggled on and off.
 
-- 6017FR2 *Ctrl + F (move cursor right one step)*: Pressing the key combination Ctrl + F should move the cursor one step right when in a text-field.
+- 6017FR02 *Toggle the use of conflicting Emacs key bindings**: The functionality to use Emacs key bindings that conflict with standard shortcuts, should be able to be toggled on and off.
 
-- 6017FR3 *Ctrl + B (move cursor left one step)*: Pressing the key combination Ctrl + B should move the cursor one step left when in a text-field.
+- 6017FR03 *Ctrl + F (move cursor right one step)*: Pressing the key combination Ctrl + F should move the cursor one step right when in a text-field.
 
-- 6017FR4 *Ctrl + D (delete character at cursor)*: Pressing the key combination Ctrl + D should remove the character to the right of the cursor when in a text-field.
+- 6017FR04 *Ctrl + B (move cursor left one step)*: Pressing the key combination Ctrl + B should move the cursor one step left when in a text-field.
 
-- 6017FR5 *Ctrl + A (move cursor to the beginning of the line)*: Pressing the key combination Ctrl + A should move the cursor to the beginning of the line when in a text-field.
+- 6017FR05 *Ctrl + D (delete character at cursor)*: Pressing the key combination Ctrl + D should remove the character to the right of the cursor when in a text-field.
 
-- 6017FR5 *Ctrl + E (move cursor to the end of the line)*: Pressing the key combination Ctrl + E should move the cursor to the end of the line when in a text-field.
+- 6017FR06 *Ctrl + A (move cursor to the beginning of the line)*: Pressing the key combination Ctrl + A should move the cursor to the beginning of the line when in a text-field.
 
+- 6017FR07 *Alt + < (move cursor to the beginning of the document )*: Pressing the key combination Alt + < should move the cursor to the beginning of the text-field.
+
+- 6017FR08 *Alt + Shift + < (move cursor to the end of the document )*: Pressing the key combination Alt + Shift + < should move the cursor to the end of the text-field.
+
+- 6017FR09 *Ctrl + P (move cursor up one line)*: Pressing the key combination Ctrl + P should move the cursor up one line when in a text-field.
+
+- 6017FR10 *Ctrl + N (move cursor down one line)*: Pressing the key combination Ctrl + N should move the cursor down one line when in a text-field.
+
+- 6017FR11 *Alt + L (lowercase word to the right of the cursor)*: Pressing the key combination Alt + L should lowercase the word right to the cursor in a text-field.
+
+- 6017FR12 *Alt + U (uppercase word to the right of the cursor)*: Pressing the key combination Alt + L should uppercase the word right to the cursor in a text-field.
+
+- 6017FR13 *Alt + C (capitalize word to the right of the cursor)*: Pressing the key combination Alt + L should  capitalize the word right to the cursor in a text-field.
+
+- 6017FR14 *Ctrl + K (remove line)*: Pressing the key combination Ctrl + K should remove all the characters to the right of the cursor on a line in a text-field.
+
+- 6017FR15 *Alt + D (remove word to the right of the cursor)*: Pressing the key combination Alt + D should remove the word to the right of the cursor's current position in a text-field. If the cursor is in a word, the characters to the right of the cursor in the aformetioned word should be removed.
+
+- 6017FR16 *Alt + DELETE (remove word to the left of the cursor)*: Pressing the key combination Alt + D should remove the word to the left of the cursor's current position in a text-field. If the cursor is in a word, the characters to the left of the cursor in the aformetioned word should be removed.
 
 Optional (point 3): trace tests to requirements.
 
