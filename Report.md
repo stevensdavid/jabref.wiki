@@ -348,23 +348,54 @@ index 000000000..facf9cc95
 </details>
 The fix can be copied or linked to (git diff).
 
-[PR is open towards JabRef](https://github.com/JabRef/jabref/pull/6018) 
+[PR is open towards JabRef](https://github.com/JabRef/jabref/pull/6018)
 
 Optional (point 4): the patch is clean.
 
 Optional (point 5): considered for acceptance (passes all automated checks).
 </details>
 
-### Integrate BibSonomy #5888
+### Integrate BibSonomy [#5888](https://github.com/JabRef/jabref/issues/5888)
 <details>
 <summary>Title: Integrate BibSonomy #5888</summary>
 
 URL: https://github.com/JabRef/jabref/issues/5888
 
 Summary in one or two sentences
-* To integrate BibSonomy.org which is a tool to collect bibliographic information.
+* To integrate BibSonomy.org which is a tool to collect bibliographic information. This functionality was implemented via a no longer supported plugin in a previous version of JabRef (since version 2.12, plugin support was removed).
 
 #### Requirements affected by functionality being refactored
+- 5888FR1 *Set BibSonomy credentials*: The user should be able to use their own BibSonomy username and API key
+
+- 5888FR2 *Set preferences for BibSonomy Tag Cloud*: The user should be able to set the size, ordering and source (the user/all users/BibSonomy group) for the Tag Cloud.
+
+- 5888FR3 *Set preferences for fetching new BibSonomy entries*: The user should be able to customize options for how the fetching of new entries is handled.
+
+- 5888FR4 *Set default visibility for BibSonomy entries*: The user should be able to specify whether or not the entires should be available to the public or not.
+
+- 5888FR5 *Set visibility for extra fields for BibSonomy entries*: The user should be able to choose extra fields to show in the Extra tab in the entry editor.
+
+- 5888FR6 *Fetch new entries via BibSonomy Direct Search*: The user should be able to fetch new bibliographic entries via Direct Search from BibSonomy.
+
+- 5888FR7 *Fetch new entries via the BibSonomy Tag Cloud*: The user should be able to fetch new bibliographic entries via the Tag Cloud from BibSonomy.
+
+- 5888FR8 *Filter through new entries*: The user should be able to filter through and select/deselect entries to import.
+
+- 5888FR9 *Import new entries*: The user should be able to import the new entries.
+
+- 5888FR10 *Cancel import*: The user should be able to abort the importing of the new entries.
+
+- 5888FR11 *Export entries to BibSonomy*: The user should be able to export their collection to BibSonomy.
+
+- 5888FR12 *Delete entries from BibSonomy publication collection*: The user should be able to remove entries from their personal collection on BibSonomy.
+
+- 5888FR13 *Synchronize local and remote BibSonomy publication collection*: The user should be able to synchronize their local and remote BibTeX entries.
+
+- 5888FR14 *Solve synchronize conflicts*: The user should be able to solve conflicts between local and remote BibTeX entries.
+
+- 5888FR15 *Download documents*: The user should be able to solve conflicts between local and remote BibTeX entries.
+
+
 
 Optional (point 3): trace tests to requirements.
 
