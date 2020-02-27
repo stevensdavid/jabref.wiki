@@ -492,9 +492,9 @@ Summary in one or two sentences
 
 - 6017FR02 *Toggle the use of conflicting Emacs key bindings*: The functionality to use Emacs key bindings that conflict with standard shortcuts, should be able to be toggled on and off.
 
-- 6017FR03 *Ctrl + F (move cursor right one step)*: Pressing the key combination Ctrl + F should move the cursor one step right when in a text-field.
+- 6017FR03 *Ctrl + F (move cursor right one step)*: Pressing the key combination Ctrl + F should move the cursor one step to the right when in a text-field.
 
-- 6017FR04 *Ctrl + B (move cursor left one step)*: Pressing the key combination Ctrl + B should move the cursor one step left when in a text-field.
+- 6017FR04 *Ctrl + B (move cursor left one step)*: Pressing the key combination Ctrl + B should move the cursor one step to the left when in a text-field.
 
 - 6017FR05 *Ctrl + D (delete character at cursor)*: Pressing the key combination Ctrl + D should remove the character to the right of the cursor when in a text-field.
 
