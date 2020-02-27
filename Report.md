@@ -19,6 +19,7 @@
     - [Existing test cases relating to refactored code](#existing-test-cases-relating-to-refactored-code-2)
     - [Test results](#test-results-2)
     - [Patch/fix](#patchfix-2)
+    - [UML Class Diagram](#uml-class-diagram)
 - [Effort spent](#effort-spent)
   - [David](#david)
   - [Felix](#felix)
@@ -493,8 +494,6 @@ Summary in one or two sentences
 
 - 6017FR16 *Alt + DELETE (remove word to the left of the cursor)*: Pressing the key combination Alt + D should remove the word to the left of the cursor's current position in a text-field. If the cursor is in a word, the characters to the left of the cursor in the aformetioned word should be removed.
 
-Optional (point 3): trace tests to requirements.
-
 #### Existing test cases relating to refactored code
 
 There are no existing test cases relating to refactored code since this is new functionality.
@@ -512,6 +511,14 @@ The fix can be copied or linked to (git diff).
 Optional (point 4): the patch is clean.
 
 Optional (point 5): considered for acceptance (passes all automated checks).
+
+#### UML Class Diagram
+
+Before implementation:
+![before_implementation](UML_Emacs_before.png)
+
+After implementation:
+![after_implementation](UML_Emacs_after.png)
 
 </details>
 
