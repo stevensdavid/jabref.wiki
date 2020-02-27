@@ -529,10 +529,16 @@ There are no existing test cases relating to refactored code since this is new f
 [Before on Windows](https://gist.github.com/stevensdavid/cbe7a6508a440166d5c973e816d52e89)  
 [Before on Mac](https://gist.github.com/stevensdavid/380866e8271494da92b8066ec876457d)
 
+<summary>12 new tests have been added</summary>
+All new tests pass. They test for behavior edge cases in for the emacs comand. Such as right resulting text string and the position of the caret.
+
+[New tests](https://github.com/stevensdavid/jabref/blob/0f5c9016677353f733b39fa8ad9dc73a538decee/src/test/java/org/jabref/logic/util/strings/EmacsStringManipulatorTest.java)
 
 #### Patch/fix
 
 The fix can be copied or linked to (git diff).
+
+[git diff](https://github.com/stevensdavid/jabref/pull/10/files)
 
 Optional (point 4): the patch is clean.
 
@@ -668,6 +674,8 @@ you took care of and where you spent your time, if that time exceeds
 ## Overall experience
 
 What are your main take-aways from this project? What did you learn?
+
+I think it was realy fun and a learning experince. Maybe our team was lucky in picking a good projekt where the owner were super friendly. I have learned among other thing that it is easy to underestimate how much work a feature might need. Also how important a good structure and documentation is for jumping in to bigger projects.
 
 Optional (point 6): How would you put your work in context with best software engineering practice?
 
