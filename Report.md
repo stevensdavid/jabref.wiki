@@ -370,72 +370,65 @@ Summary in one or two sentences
 * To integrate BibSonomy.org which is a tool to collect bibliographic information. This functionality was implemented via a no longer supported plugin in a previous version of JabRef (since version 2.12, plugin support was removed), which could be ported into the new UI framework used by JabRef, JavaFX.
 
 #### Requirements affected by functionality being refactored
-- 5888FR1 *Set BibSonomy credentials*: The user should be able to use their own BibSonomy username and API key
-
-- 5888FR2 *Set preferences for BibSonomy Tag Cloud*: The user should be able to set the size, ordering and source (the user/all users/BibSonomy group) for the Tag Cloud.
-
-- 5888FR3 *Set preferences for fetching new BibSonomy entries*: The user should be able to customize options for how the fetching of new entries is handled.
-   -  5888FR3.1 *Credentials*: The user should be able to set their username and API key.
-   -  5888FR3.2 *Tag Cloud*: The user should be able to set the number of tags shown and the ordering of tags inside the Tag Cloud.
-      -  5888FR3.2.1 *Frequency*: The user should be able to order tags by frequency of use.
-      -  5888FR3.2.2 *Alphabetical*: The user should be able to order tags alphabetically.
-      -  5888FR3.2.3 *Folkrank*: The user should be able to order tags according to their Folkrank.
-      -  5888FR3.2.4 *Date*: The user should be able to order tags according to their date.
-   -  5888FR3.3 *Fetching Posts*: The user should be able to set the number of posts to fetch per request and customize behaviour.
-      -  5888FR3.3.1 *Pagination*: The user should be able to set if they should be warned if more posts are available.
-      -  5888FR3.3.2 *Missing tags*: The user should be able to set if they should be warned if posts are missing tags.
-      -  5888FR3.3.3 *Updates*: The user should be able to set whether the tags should be updated on startup.
-      -  5888FR3.3.4 *Upload*: The user should be able to set whether documents should be uploaded on export.
-      -  5888FR3.3.5 *Download*: The user should be able to set whether documents should be downloaded on import.
-   -  5888FR3.4 *Visibility*: The user should be able to set their default visibility to either Private, meaning that entries are only available to the user, or public, meaning that entries are available to all users.
-   -  5888FR3.5 *Extra fields*: The user should be able to set which BibTex fields should be visible on the Extra tab of the entry editor
-
-- 5888FR4 *Set default visibility for BibSonomy entries*: The user should be able to specify whether or not the entires should be available to the public or not.
-
-- 5888FR5 *Set visibility for extra fields for BibSonomy entries*: The user should be able to choose extra fields to show in the Extra tab in the entry editor.
-
-- 5888FR6 *Fetch new entries via BibSonomy Full Text Search*: The user should be able to fetch new bibliographic entries via Full Text Search from BibSonomy.
-
-- 5888FR6 *Fetch new entries via BibSonomy Tag Search*: The user should be able to fetch new bibliographic entries via Tag Search from BibSonomy.
-
-- 5888FR6 *Set source of Tag Cloud*: The user should be able to specify the source of the tags, i.e. tags from the user, a group the user is a part of or all users.
-
-- 5888FR7 *Fetch new entries via the BibSonomy Tag Cloud*: The user should be able to fetch new bibliographic entries via the Tag Cloud from BibSonomy.
-
-- 5888FR8 *Present new entries*: The user should be presented with the found entries in some manner.
-
-- 5888FR8 *Select new entries*: The user should be able to select entries to import.
-
-- 5888FR8 *Deselect new entries*: The user should be able to deselect entries, i.e. discarding them from the list of entries to import.
-
-- 5888FR8 *Deselect duplicate entries*: The user should be able to deselect duplicate entries.
-
-- 5888FR8 *Delete new entries*: The user should be able to remove entries from the list of possible entries to import.
-
-- 5888FR8 *Delete new entries*: The user should be able easily generate a BibTeX key for the new entries.
-
-- 5888FR9 *Import new entries*: The user should be able to import selected entries.
-
-- 5888FR10 *Cancel import*: The user should be able to abort the importing of the new entries.
-
-- 5888FR11 *Export entries to BibSonomy*: The user should be able to export their collection to BibSonomy.
-
-- 5888FR12 *Delete entries from BibSonomy publication collection*: The user should be able to remove entries from their personal collection on BibSonomy.
-
-- 5888FR13 *Synchronize local and remote BibSonomy publication collection*: The user should be able to synchronize their local and remote BibTeX entries.
-
-- 5888FR14 *Solve synchronize conflicts*: The user should be able to solve conflicts between local and remote BibTeX entries.
-
-- 5888FR15 *Download documents*: The user should be able to download their documents BibTeX entries.
-
-- 5888FR16 *Proxy settings*: The user should be able to access BibSonomy features via a proxy.
+- 5888FR1 *BibSonomy Settings*: The user should be able to customize the BibSonomy features.
+  - 5888FR1.1 *Set BibSonomy credentials*: The user should be able to user their own credentials
+    - 5888FR1.1.1 *Set username*
+    - 5888FR1.1.2 *Set API key*
+  - 5888FR1.2 *Set preferences for Tag Cloud*:
+    - 5888FR1.2.1 *Tag Cloud size*: The user should be able to set the number of tags shown inside the Tag Cloud.
+    - 5888FR1.2.2 *Tag Cloud ordering*: The user should be able to set the ordering of the tags inside the Tag Cloud.
+      - 5888FR1.2.2.1 *Frequency*: The user should be able to order tags by frequency of use.
+      - 5888FR1.2.2.2 *Alphabetical*: The user should be able to order tags alphabetically.
+      - 5888FR1.2.2.3 *Folkrank*: The user should be able to order tags according to their Folkrank.
+      - 5888FR1.2.2.4 *Date*: The user should be able to order tags according to their date.
+  - 5888FR1.3 *Set preferences Fetching new BibSonomy entries*: The user should be able to customize options for how the fetching of new entries is handled.
+    - 5888FR1.3.1 *Fetch size*: The user should be able to set the number of posts to fetch per request.
+    - 5888FR1.3.1 *Pagination*: The user should be able to set if they should be warned if more posts are available.
+    - 5888FR1.3.2 *Missing tags*: The user should be able to set if they should be warned if posts are missing tags.
+    - 5888FR1.3.3 *Updates*: The user should be able to set whether the tags should be updated on startup.
+    - 5888FR1.3.4 *Upload*: The user should be able to set whether documents should be uploaded on export.
+    - 5888FR1.3.5 *Download*: The user should be able to set whether documents should be downloaded on import.
+  - 5888FR1.4 *Set default visibility*: The user should be able to set their default visibility.
+    - 5888FR1.4.1 *Private*: Entries are only available to the user
+    - 5888FR1.4.2 *Public*: Entries are available to all users
+  - 5888FR1.5 *Extra fields*: The user should be able to set which BibTex fields should be visible on the Extra tab of the entry editor
 
 
-Optional (point 3): trace tests to requirements.
+- 5888FR2 *Fetch new entries from BibSonomy*: The user should be able to fetch new bibliographic entries from BibSonomy.
+  - 5888FR2.1 *Fetch new entries via Full Text Search*: The user should be able to fetch new bibliographic entries via Full Text Search.
+  - 5888FR2.2 *Fetch new entries via Tag Search*: The user should be able to fetch new bibliographic entries via Tag Search.
+  - 5888FR2.3 *Fetch new entries via the BibSonomy Tag Cloud*: The user should be able to fetch new bibliographic entries via the Tag Cloud from BibSonomy.
+    - 5888FR2.3.1 *Set source of Tag Cloud*: The user should be able to specify the source of the tags, i.e. tags from the user, a group the user is a part of or all users.
+
+
+- 5888FR3 *Present new entries*: The user should be presented with the found entries in some manner.
+  - 5888FR3.1 *Select new entries*: The user should be able to select entries to import.
+  - 5888FR3.2 *Deselect new entries*: The user should be able to deselect entries, i.e. discarding them from the list of entries to import, but still leaving the option to select again.
+  - 5888FR3.3 *Deselect duplicate entries*: The user should be able to deselect duplicate entries.
+  - 5888FR3.4 *Delete new entries*: The user should be able to remove entries from the list of possible entries to import, without leaving the option to select again.
+  - 5888FR3.5 *Generate BibTeX key*: The user should be able easily generate a BibTeX key for the new entries.
+  - 5888FR3.6 *Import new entries*: The user should be able to import selected entries.
+  - 5888FR3.7 *Cancel import*: The user should be able to abort the importing of the new entries.
+
+
+- 5888FR4 *Export entries to BibSonomy*: The user should be able to export their collection to BibSonomy.
+
+
+- 5888FR5 *Delete entries from BibSonomy publication collection*: The user should be able to remove entries from their personal collection on BibSonomy.
+
+
+- 5888FR6 *Synchronize local and remote BibSonomy publication collection*: The user should be able to synchronize their local and remote BibTeX entries.
+  - 5888FR6.1 *Solve synchronize conflicts*: The user should be able to solve conflicts between local and remote BibTeX entries.
+
+
+- 5888FR7 *Download documents*: The user should be able to download their documents BibTeX entries.
+
+
+- 5888FR8 *Proxy settings*: The user should be able to access BibSonomy features via a proxy.
 
 #### Existing test cases relating to refactored code
 
-##### GUI
+##### Frontend
 There are no existing test cases relating to refactored code since this is new functionality.
 
 ##### Backend
