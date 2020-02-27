@@ -20,6 +20,11 @@
       3. [Test results](#test-results-2)
       4. [Patch/fix](#patchfix-2)
 5. [Effort spent](#effort-spent)
+   1. [David](#david)
+   2. [Felix](#felix)
+   3. [Kristoffer](#kristoffer)
+   4. [Meng-Jin](#meng-jin)
+   5. [Tommy](#tommy)
 6. [Overall experience](#overall-experience)
 
 ## Project
@@ -479,6 +484,99 @@ Optional (point 5): considered for acceptance (passes all automated checks).
 
 ## Effort spent
 
+### David
+For each team member, how much time was spent in
+
+1. plenary discussions/meetings;
+
+2. discussions within parts of the group;
+
+3. reading documentation;
+
+4. configuration and setup;
+
+5. analyzing code/output;
+
+6. writing documentation;
+
+7. writing code;
+
+8. running code?
+
+For setting up tools and libraries (step 4), enumerate all dependencies
+you took care of and where you spent your time, if that time exceeds
+30 minutes.
+
+### Felix
+For each team member, how much time was spent in
+
+1. plenary discussions/meetings;
+
+2. discussions within parts of the group;
+
+3. reading documentation;
+
+4. configuration and setup;
+
+5. analyzing code/output;
+
+6. writing documentation;
+
+7. writing code;
+
+8. running code?
+
+For setting up tools and libraries (step 4), enumerate all dependencies
+you took care of and where you spent your time, if that time exceeds
+30 minutes.
+
+### Kristoffer
+For each team member, how much time was spent in
+
+1. plenary discussions/meetings;
+
+2. discussions within parts of the group;
+
+3. reading documentation;
+
+4. configuration and setup;
+
+5. analyzing code/output;
+
+6. writing documentation;
+
+7. writing code;
+
+8. running code?
+
+For setting up tools and libraries (step 4), enumerate all dependencies
+you took care of and where you spent your time, if that time exceeds
+30 minutes.
+
+### Meng-Jin
+For each team member, how much time was spent in
+
+1. plenary discussions/meetings;
+
+2. discussions within parts of the group;
+
+3. reading documentation;
+
+4. configuration and setup;
+
+5. analyzing code/output;
+
+6. writing documentation;
+
+7. writing code;
+
+8. running code?
+
+For setting up tools and libraries (step 4), enumerate all dependencies
+you took care of and where you spent your time, if that time exceeds
+30 minutes.
+
+### Tommy
 For each team member, how much time was spent in
 
 1. plenary discussions/meetings;
