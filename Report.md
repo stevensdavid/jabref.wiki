@@ -2,7 +2,6 @@
 
 - [Project](#project)
 - [Onboarding experience](#onboarding-experience)
-- [UML class diagram and its description](#uml-class-diagram-and-its-description)
 - [Selected issue(s)](#selected-issues)
   - [Integrate ShortScience #6015](#integrate-shortscience-6015)
     - [Requirements affected by functionality being refactored](#requirements-affected-by-functionality-being-refactored)
@@ -62,12 +61,6 @@ for each project, along with reason(s) why you changed to a different one.
 
 We also investigated a number of other projects, but other main contestors to Jabref was Zulip and Youtube-dl. Zulip was discarded, since it was not possible to run it locally, while Youtube-dl was deemed a bit too unstructured in it's dealings with issues (a lot of them were requests from users).
 
-
-## UML class diagram and its description
-
-Optional (point 1): Architectural overview.
-
-Optional (point 2): relation to design pattern(s).
 
 ## Selected issue(s)
 
