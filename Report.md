@@ -472,6 +472,7 @@ The plan for this issue was the following:
   * Proxy Settings [#18](https://github.com/stevensdavid/jabref/issues/18)
     * There is no need for an explicit UI-element for this either, as this functionality is already implemented on a application level via Options &rarr; Preferences &rarr; Advanced &rarr; Network for JabRef. However, there might be a need to look over how this global setting can be utilized by BibSonomy features.  
   * Test-credentials [#20](https://github.com/stevensdavid/jabref/issues/20)
+7. Write a user documentation for the BibSonomy features[#21](https://github.com/stevensdavid/jabref/issues/21)
 
 The points 1-3 has been completed, while the others are left untouched for the scope of this assignment. It is quite hard to estimate the time needed to complete this assignment, since the work done so far has been code independent. However, since the backend logic in large part seems to be implemented, and a lot of the GUI elements needed could be largely influenced by already existing implementations, the task might not be as big as it may seem. A rough estimate would be around 20-30 hours, documentation for the report included.
 
