@@ -375,6 +375,20 @@ Summary in one or two sentences
 - 5888FR2 *Set preferences for BibSonomy Tag Cloud*: The user should be able to set the size, ordering and source (the user/all users/BibSonomy group) for the Tag Cloud.
 
 - 5888FR3 *Set preferences for fetching new BibSonomy entries*: The user should be able to customize options for how the fetching of new entries is handled.
+   -  5888FR3.1 *Credentials*: The user should be able to set their username and API key.
+   -  5888FR3.2 *Tag Cloud*: The user should be able to set the number of tags shown and the ordering of tags inside the Tag Cloud.
+      -  5888FR3.2.1 *Frequency*: The user should be able to order tags by frequency of use.
+      -  5888FR3.2.2 *Alphabetical*: The user should be able to order tags alphabetically.
+      -  5888FR3.2.3 *Folkrank*: The user should be able to order tags according to their Folkrank.
+      -  5888FR3.2.4 *Date*: The user should be able to order tags according to their date.
+   -  5888FR3.3 *Fetching Posts*: The user should be able to set the number of posts to fetch per request and customize behaviour.
+      -  5888FR3.3.1 *Pagination*: The user should be able to set if they should be warned if more posts are available.
+      -  5888FR3.3.2 *Missing tags*: The user should be able to set if they should be warned if posts are missing tags.
+      -  5888FR3.3.3 *Updates*: The user should be able to set whether the tags should be updated on startup.
+      -  5888FR3.3.4 *Upload*: The user should be able to set whether documents should be uploaded on export.
+      -  5888FR3.3.5 *Download*: The user should be able to set whether documents should be downloaded on import.
+   -  5888FR3.4 *Visibility*: The user should be able to set their default visibility to either Private, meaning that entries are only available to the user, or public, meaning that entries are available to all users.
+   -  5888FR3.5 *Extra fields*: The user should be able to set which BibTex fields should be visible on the Extra tab of the entry editor
 
 - 5888FR4 *Set default visibility for BibSonomy entries*: The user should be able to specify whether or not the entires should be available to the public or not.
 
