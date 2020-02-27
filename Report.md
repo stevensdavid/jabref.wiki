@@ -375,7 +375,10 @@ Summary in one or two sentences
 
 - 5888FR5 *Set visibility for extra fields for BibSonomy entries*: The user should be able to choose extra fields to show in the Extra tab in the entry editor.
 
-- 5888FR6 *Fetch new entries via BibSonomy Direct Search*: The user should be able to fetch new bibliographic entries via Direct Search from BibSonomy.
+- 5888FR6 *Fetch new entries via BibSonomy Full Text Search*: The user should be able to fetch new bibliographic entries via Full Text Search from BibSonomy.
+
+- 5888FR6 *Fetch new entries via BibSonomy Tag Search*: The user should be able to fetch new bibliographic entries via Tag Search from BibSonomy.
+
 
 - 5888FR7 *Fetch new entries via the BibSonomy Tag Cloud*: The user should be able to fetch new bibliographic entries via the Tag Cloud from BibSonomy.
 
