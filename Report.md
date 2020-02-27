@@ -367,7 +367,7 @@ Optional (point 5): considered for acceptance (passes all automated checks).
 URL: https://github.com/JabRef/jabref/issues/5888
 
 Summary in one or two sentences
-* To integrate BibSonomy.org which is a tool to collect bibliographic information. This functionality was implemented via a no longer supported plugin in a previous version of JabRef (since version 2.12, plugin support was removed).
+* To integrate BibSonomy.org which is a tool to collect bibliographic information. This functionality was implemented via a no longer supported plugin in a previous version of JabRef (since version 2.12, plugin support was removed), which could be ported into the new UI framework.
 
 #### Requirements affected by functionality being refactored
 - 5888FR1 *Set BibSonomy credentials*: The user should be able to use their own BibSonomy username and API key
@@ -421,18 +421,43 @@ Optional (point 3): trace tests to requirements.
 
 #### Existing test cases relating to refactored code
 
+##### GUI
+There are no existing test cases relating to refactored code since this is new functionality.
+
+##### Backend
+According to the JabRef team, the old plugin should still be able to handle the backend. Looking though the source code for the plugin, it seems that it is currently lacking tests as well.
+
 #### Test results
 
-Overall results with link to a copy or excerpt of the logs (before/after
-refactoring).
+Since this task will not be completed due to time restrictions, no changes to the source code has been made at this stage, and therefore this section is not applicable.
 
 #### Patch/fix
 
-The fix can be copied or linked to (git diff).
+Since this task will not be completed due to time restrictions, no changes to the source code has been made at this stage, and therefore this section is not applicable.
 
-Optional (point 4): the patch is clean.
-
-Optional (point 5): considered for acceptance (passes all automated checks).
+#### Work plan
+The plan for this issue was the following:
+1. Identifying the requirements of the BibSonomy features, based on the old plugin.
+  * This was completed, and the list of requirements can be found above in a list format, or in a text format [here](https://github.com/stevensdavid/jabref/wiki/GUI_Requirements).
+2. Make UI mockups for the new functionality, based on the previously identified requirements.
+  * This was completed, and the mockups can be found [here](https://github.com/stevensdavid/jabref/wiki/GUI_Mockup).
+3. Present the mockups to the JabRef team, and gather feedback from them.
+  * This was completed, and their comments can be found [here](https://github.com/JabRef/jabref/issues/5888#issuecomment-591793881)
+4. Continue on the work introduced in [#2157](https://github.com/JabRef/jabref/pull/2157) by cherry-picking the first commit of the pull request.
+5. Design project architecture and testing strategy.
+  * Try to connect with existing frameworks, for example fetching new entries from BibSonomy should probably be tested in a similar manner to the tests performed on the same functionality for Google Scholar and CiteSeerX.  
+6. Implement each of the UI-elements
+  * Settings [#11](https://github.com/stevensdavid/jabref/issues/11)
+  * Direct Search [#12](https://github.com/stevensdavid/jabref/issues/12)
+  * Tag Cloud [#13](https://github.com/stevensdavid/jabref/issues/13)
+  * Filtering through new entries [#14](https://github.com/stevensdavid/jabref/issues/14)
+  * Export and Delete [#15](https://github.com/stevensdavid/jabref/issues/15)
+  * Synchronize and Download[#16](https://github.com/stevensdavid/jabref/issues/16)
+  * Synchronize Conflict Resolution [#17](https://github.com/stevensdavid/jabref/issues/17)
+    * There is no need for an explicit UI-element for this, since this functionality is already implemented, and just needs to be called.
+  * Proxy Settings [#18](https://github.com/stevensdavid/jabref/issues/18)
+    * There is no need for an explicit UI-element for this either, as this functionality is already implemented on a application level via Options &rarr; Preferences &rarr; Advanced &rarr; Network for JabRef. However, there might be a need to look over how this global setting can be utilized by BibSonomy features.  
+  * Test-credentials [#20](https://github.com/stevensdavid/jabref/issues/20)
 
 </details>
 
