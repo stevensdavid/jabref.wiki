@@ -367,7 +367,7 @@ Optional (point 5): considered for acceptance (passes all automated checks).
 URL: https://github.com/JabRef/jabref/issues/5888
 
 Summary in one or two sentences
-* To integrate BibSonomy.org which is a tool to collect bibliographic information. This functionality was implemented via a no longer supported plugin in a previous version of JabRef (since version 2.12, plugin support was removed), which could be ported into the new UI framework.
+* To integrate BibSonomy.org which is a tool to collect bibliographic information. This functionality was implemented via a no longer supported plugin in a previous version of JabRef (since version 2.12, plugin support was removed), which could be ported into the new UI framework used by JabRef, JavaFX.
 
 #### Requirements affected by functionality being refactored
 - 5888FR1 *Set BibSonomy credentials*: The user should be able to use their own BibSonomy username and API key
@@ -472,6 +472,8 @@ The plan for this issue was the following:
   * Proxy Settings [#18](https://github.com/stevensdavid/jabref/issues/18)
     * There is no need for an explicit UI-element for this either, as this functionality is already implemented on a application level via Options &rarr; Preferences &rarr; Advanced &rarr; Network for JabRef. However, there might be a need to look over how this global setting can be utilized by BibSonomy features.  
   * Test-credentials [#20](https://github.com/stevensdavid/jabref/issues/20)
+
+The points 1-3 has been completed, while the others are left untouched for the scope of this assignment. It is quite hard to estimate the time needed to complete this assignment, since the work done so far has been code independent. However, since the backend logic in large part seems to be implemented, and a lot of the GUI elements needed could be largely influenced by already existing implementations, the task might not be as big as it may seem. A rough estimate would be around 20-30 hours, documentation for the report included.
 
 </details>
 
