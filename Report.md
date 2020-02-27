@@ -522,12 +522,719 @@ There are no existing test cases relating to refactored code since this is new f
 [Before on Windows](https://gist.github.com/stevensdavid/cbe7a6508a440166d5c973e816d52e89)  
 [Before on Mac](https://gist.github.com/stevensdavid/380866e8271494da92b8066ec876457d)
 
+<details>
 <summary>12 new tests have been added</summary>
 All new tests pass. They test for behavior edge cases in for the emacs comand. Such as right resulting text string and the position of the caret.
 
 [New tests](https://github.com/stevensdavid/jabref/blob/0f5c9016677353f733b39fa8ad9dc73a538decee/src/test/java/org/jabref/logic/util/strings/EmacsStringManipulatorTest.java)
 
+```patch
+
+diff --git a/src/test/java/org/jabref/logic/util/strings/EmacsStringManipulatorTest.java b/src/test/java/org/jabref/logic/util/strings/EmacsStringManipulatorTest.java
+new file mode 100644
+index 000000000..b668e7674
+--- /dev/null
++++ b/src/test/java/org/jabref/logic/util/strings/EmacsStringManipulatorTest.java
+@@ -0,0 +1,125 @@
++package org.jabref.logic.util.strings;
++
++import org.jabref.model.util.ResultingEmacsState;
++
++import org.junit.jupiter.api.Test;
++
++import static org.junit.jupiter.api.Assertions.assertEquals;
++
++public class EmacsStringManipulatorTest {
++
++    @Test
++    public void capitalizePreservesNewlines() {
++        int pos = 5; // Position of the caret, between the two ll in the first hellO"
++        String textInput = "hello\n\nhELLO";
++        String whatTextShouldBe = "hello\n\nHello";
++        ResultingEmacsState textOutput = EmacsStringManipulator.capitalize(pos, textInput);
++        assertEquals(whatTextShouldBe, textOutput.text);
++    }
++
++    @Test
++    public void uppercasePreservesSpace() {
++        int pos = 3; // Position of the caret, between the two ll in the first hello
++        String textInput = "hello hello";
++        String whatTextShouldBe = "helLO hello";
++        ResultingEmacsState textOutput = EmacsStringManipulator.uppercase(pos, textInput);
++        assertEquals(whatTextShouldBe, textOutput.text);
++    }
++
++    @Test
++    public void uppercasePreservesNewlines() {
++        int pos = 3; // Position of the caret, between the two ll in the first hello
++        String textInput = "hello\nhello";
++        String whatTextShouldBe = "helLO\nhello";
++        ResultingEmacsState textOutput = EmacsStringManipulator.uppercase(pos, textInput);
++        assertEquals(whatTextShouldBe, textOutput.text);
++    }
++
++    @Test
++    public void uppercasePreservesTab() {
++        int pos = 3; // Position of the caret, between the two ll in the first hello
++        String textInput = "hello\thello";
++        String whatTextShouldBe = "helLO\thello";
++        ResultingEmacsState textOutput = EmacsStringManipulator.uppercase(pos, textInput);
++        assertEquals(whatTextShouldBe, textOutput.text);
++    }
++
++    @Test
++    public void uppercasePreservesDoubleSpace() {
++        int pos = 5; // Position of the caret, at the first space
++        String textInput = "hello  hello";
++        String whatTextShouldBe = "hello  HELLO";
++        ResultingEmacsState textOutput = EmacsStringManipulator.uppercase(pos, textInput);
++        assertEquals(whatTextShouldBe, textOutput.text);
++    }
++
++    @Test
++    public void uppercaseIgnoresTrailingWhitespace() {
++        int pos = 5; // First space
++        String textInput = "hello  ";
++        String whatTextShouldBe = "hello  ";
++        ResultingEmacsState textOutput = EmacsStringManipulator.uppercase(pos, textInput);
++        assertEquals(whatTextShouldBe, textOutput.text);
++        // Expected caret position is right after the last space, which is index 7
++        assertEquals(7, textOutput.caretPos);
++    }
++
++    @Test
++    public void killWordTrimsTrailingWhitespace() {
++        int pos = 5; // First space
++        String textInput = "hello  ";
++        String whatTextShouldBe = "hello";
++        ResultingEmacsState textOutput = EmacsStringManipulator.killWord(pos, textInput);
++        assertEquals(whatTextShouldBe, textOutput.text);
++        assertEquals(pos, textOutput.caretPos);
++    }
++
++    @Test
++    public void backwardsKillWordTrimsPreceedingWhitespace() {
++        int pos = 1; // Second space
++        String textInput = "  hello";
++        // One space should be preserved since we are deleting everything preceding the second space.
++        String whatTextShouldBe = " hello";
++        ResultingEmacsState textOutput = EmacsStringManipulator.backwardKillWord(pos, textInput);
++        assertEquals(whatTextShouldBe, textOutput.text);
++        // The caret should have been moved to the start.
++        assertEquals(0, textOutput.caretPos);
++    }
++
++    @Test
++    public void uppercasePreservesMixedSpaceNewLineTab() {
++        int pos = 5; // Position of the caret, after first hello
++        String textInput = "hello \n\thello";
++        String whatTextShouldBe = "hello \n\tHELLO";
++        ResultingEmacsState textOutput = EmacsStringManipulator.uppercase(pos, textInput);
++        assertEquals(whatTextShouldBe, textOutput.text);
++    }
++
++    @Test
++    public void lowercaseEditsTheNextWord() {
++        int pos = 5; // Position of the caret, right at the space
++        String textInput = "hello HELLO";
++        String whatTextShouldBe = "hello hello";
++        ResultingEmacsState textOutput = EmacsStringManipulator.lowercase(pos, textInput);
++        assertEquals(whatTextShouldBe, textOutput.text);
++    }
++
++    @Test
++    public void killWordRemovesFromPositionUpToNextWord() {
++        int pos = 3; // Position of the caret, between the two "ll in the first hello"
++        String textInput = "hello hello";
++        String whatTextShouldBe = "hel hello";
++        ResultingEmacsState textOutput = EmacsStringManipulator.killWord(pos, textInput);
++        assertEquals(whatTextShouldBe, textOutput.text);
++    }
++
++    @Test
++    public void killWordRemovesNextWordIfPositionIsInSpace() {
++        int pos = 5; // Position of the caret, atfer the first hello"
++        String textInput = "hello person";
++        String whatTextShouldBe = "hello";
++        ResultingEmacsState textOutput = EmacsStringManipulator.killWord(pos, textInput);
++        assertEquals(whatTextShouldBe, textOutput.text);
++    }
++
++}
+
+```
+
+</details>
+
 #### Patch/fix
+<details>
+<summary>Patch</summary>
+
+```patch
+
+diff --git a/src/main/java/org/jabref/JabRefGUI.java b/src/main/java/org/jabref/JabRefGUI.java
+index 3d9b20c3b..62b9df0ac 100644
+--- a/src/main/java/org/jabref/JabRefGUI.java
++++ b/src/main/java/org/jabref/JabRefGUI.java
+@@ -8,6 +8,7 @@ import java.util.stream.Collectors;
+ 
+ import javafx.application.Platform;
+ import javafx.scene.Scene;
++import javafx.scene.input.KeyEvent;
+ import javafx.stage.Screen;
+ import javafx.stage.Stage;
+ 
+@@ -19,6 +20,7 @@ import org.jabref.gui.help.VersionWorker;
+ import org.jabref.gui.icon.IconTheme;
+ import org.jabref.gui.importer.ParserResultWarningDialog;
+ import org.jabref.gui.importer.actions.OpenDatabaseAction;
++import org.jabref.gui.keyboard.EmacsKeyBindings;
+ import org.jabref.gui.shared.SharedDatabaseUIManager;
+ import org.jabref.logic.autosaveandbackup.BackupManager;
+ import org.jabref.logic.importer.OpenDatabase;
+@@ -87,6 +89,12 @@ public class JabRefGUI {
+         root.getChildren().add(JabRefGUI.mainFrame);
+ 
+         Scene scene = new Scene(root, 800, 800);
++
++        //Handle Emacs key bindings
++        scene.addEventFilter(KeyEvent.KEY_PRESSED, event -> {
++            EmacsKeyBindings.executeEmac(scene, event);
++        });
++
+         Globals.getThemeLoader().installCss(scene, Globals.prefs);
+         mainStage.setTitle(JabRefFrame.FRAME_TITLE);
+         mainStage.getIcons().addAll(IconTheme.getLogoSetFX());
+diff --git a/src/main/java/org/jabref/gui/keyboard/EmacsKeyBindings.java b/src/main/java/org/jabref/gui/keyboard/EmacsKeyBindings.java
+new file mode 100755
+index 000000000..1e2b24f5d
+--- /dev/null
++++ b/src/main/java/org/jabref/gui/keyboard/EmacsKeyBindings.java
+@@ -0,0 +1,103 @@
++package org.jabref.gui.keyboard;
++
++import java.util.Optional;
++
++import javafx.scene.Scene;
++import javafx.scene.control.TextInputControl;
++import javafx.scene.input.KeyEvent;
++
++import org.jabref.Globals;
++import org.jabref.logic.util.strings.EmacsStringManipulator;
++import org.jabref.model.util.ResultingEmacsState;
++import org.jabref.preferences.JabRefPreferences;
++
++public class EmacsKeyBindings {
++
++    public static void executeEmac(Scene scene, KeyEvent event) {
++        boolean EmacsFlag = Globals.prefs.getBoolean(JabRefPreferences.EDITOR_EMACS_KEYBINDINGS);
++        if (EmacsFlag && scene.focusOwnerProperty().get() instanceof TextInputControl) {
++            boolean CAFlag = Globals.prefs.getBoolean(JabRefPreferences.EDITOR_EMACS_KEYBINDINGS_REBIND_CA);
++            boolean CFFlag = Globals.prefs.getBoolean(JabRefPreferences.EDITOR_EMACS_KEYBINDINGS_REBIND_CF);
++            boolean CNFlag = Globals.prefs.getBoolean(JabRefPreferences.EDITOR_EMACS_KEYBINDINGS_REBIND_CN);
++            boolean AUFlag = Globals.prefs.getBoolean(JabRefPreferences.EDITOR_EMACS_KEYBINDINGS_REBIND_AU);
++
++            KeyBindingRepository keyBindingRepository = Globals.getKeyPrefs();
++            TextInputControl focusedTextField = (TextInputControl) scene.focusOwnerProperty().get();
++            Optional<KeyBinding> keyBinding = keyBindingRepository.mapToKeyBinding(event);
++            if (keyBinding.isPresent()) {
++                if (keyBinding.get().equals(KeyBinding.EMACS_DELETE)) {
++                    focusedTextField.deletePreviousChar();
++                    event.consume();
++                } else if (keyBinding.get().equals(KeyBinding.EMACS_BACKWARD)) {
++                    focusedTextField.backward();
++                    event.consume();
++                } else if (CFFlag && keyBinding.get().equals(KeyBinding.EMACS_FORWARD)) {
++                    focusedTextField.forward();
++                    event.consume();
++                } else if (CAFlag && keyBinding.get().equals(KeyBinding.EMACS_BEGINNING)) {
++                    focusedTextField.home();
++                    event.consume();
++                } else if (keyBinding.get().equals(KeyBinding.EMACS_END)) {
++                    focusedTextField.end();
++                    event.consume();
++                } else if (keyBinding.get().equals(KeyBinding.EMACS_BEGINNING_DOC)) {
++                    focusedTextField.home();
++                    event.consume();
++                } else if (keyBinding.get().equals(KeyBinding.EMACS_END_DOC)) {
++                    focusedTextField.end();
++                    event.consume();
++                } else if (keyBinding.get().equals(KeyBinding.EMACS_UP)) {
++                    focusedTextField.home();
++                    event.consume();
++                } else if (CNFlag && keyBinding.get().equals(KeyBinding.EMACS_DOWN)) {
++                    focusedTextField.end();
++                    event.consume();
++                } else if (keyBinding.get().equals(KeyBinding.EMACS_CAPITALIZE)) {
++                    int pos = focusedTextField.getCaretPosition();
++                    String text = focusedTextField.getText(0, focusedTextField.getText().length());
++                    ResultingEmacsState res = EmacsStringManipulator.capitalize(pos, text);
++                    focusedTextField.setText(res.text);
++                    focusedTextField.positionCaret(res.caretPos);
++                    event.consume();
++                }
++                else if (keyBinding.get().equals(KeyBinding.EMACS_LOWERCASE)) {
++                    int pos = focusedTextField.getCaretPosition();
++                    String text = focusedTextField.getText(0, focusedTextField.getText().length());
++                    ResultingEmacsState res = EmacsStringManipulator.lowercase(pos, text);
++                    focusedTextField.setText(res.text);
++                    focusedTextField.positionCaret(res.caretPos);
++                    event.consume();
++                }
++                else if (AUFlag && keyBinding.get().equals(KeyBinding.EMACS_UPPERCASE)) {
++                    int pos = focusedTextField.getCaretPosition();
++                    String text = focusedTextField.getText(0, focusedTextField.getText().length());
++                    ResultingEmacsState res = EmacsStringManipulator.uppercase(pos, text);
++                    focusedTextField.setText(res.text);
++                    focusedTextField.positionCaret(res.caretPos);
++                    event.consume();
++                }
++                else if (keyBinding.get().equals(KeyBinding.EMACS_KILLLINE)) {
++                    int pos = focusedTextField.getCaretPosition();
++                    focusedTextField.setText(focusedTextField.getText(0, pos));
++                    focusedTextField.positionCaret(pos);
++                    event.consume();
++                } else if (keyBinding.get().equals(KeyBinding.EMACS_KILLWORD)) {
++                    int pos = focusedTextField.getCaretPosition();
++                    String text = focusedTextField.getText(0, focusedTextField.getText().length());
++                    ResultingEmacsState res = EmacsStringManipulator.killWord(pos, text);
++                    focusedTextField.setText(res.text);
++                    focusedTextField.positionCaret(res.caretPos);
++                    event.consume();
++                }
++                else if (keyBinding.get().equals(KeyBinding.EMACS_BACKWARDKILLWORD)) {
++                    int pos = focusedTextField.getCaretPosition();
++                    String text = focusedTextField.getText(0, focusedTextField.getText().length());
++                    ResultingEmacsState res = EmacsStringManipulator.backwardKillWord(pos, text);
++                    focusedTextField.setText(res.text);
++                    focusedTextField.positionCaret(res.caretPos);
++                    event.consume();
++                }
++            }
++        }
++    }
++}
+diff --git a/src/main/java/org/jabref/gui/keyboard/KeyBinding.java b/src/main/java/org/jabref/gui/keyboard/KeyBinding.java
+index 7c4f66a19..7985d2296 100644
+--- a/src/main/java/org/jabref/gui/keyboard/KeyBinding.java
++++ b/src/main/java/org/jabref/gui/keyboard/KeyBinding.java
+@@ -3,6 +3,21 @@ package org.jabref.gui.keyboard;
+ import org.jabref.logic.l10n.Localization;
+ 
+ public enum KeyBinding {
++    EMACS_DELETE("Emacs delete", Localization.lang("Delete text"), "ctrl+D", KeyBindingCategory.EDIT),
++    EMACS_BACKWARD("Emacs move caret left", Localization.lang("Move caret left"), "ctrl+B", KeyBindingCategory.EDIT),
++    EMACS_FORWARD("Emacs move caret right", Localization.lang("Move caret right"), "ctrl+F", KeyBindingCategory.EDIT),
++    EMACS_BEGINNING("Emacs move caret to beginning", Localization.lang("Move caret to beginning"), "ctrl+A", KeyBindingCategory.EDIT),
++    EMACS_END("Emacs move caret to end", Localization.lang("Move caret to end"), "ctrl+E", KeyBindingCategory.EDIT),
++    EMACS_BEGINNING_DOC("Emacs move caret to beginning of the document", Localization.lang("Move the caret to the beginning of the document"), "alt+LESS", KeyBindingCategory.EDIT),
++    EMACS_END_DOC("Emacs move caret to end of the document", Localization.lang("Move the caret to the end of the document"), "alt+shift+LESS", KeyBindingCategory.EDIT),
++    EMACS_UP("Emacs move caret up", Localization.lang("Move the caret up"), "ctrl+P", KeyBindingCategory.EDIT),
++    EMACS_DOWN("Emacs move caret down", Localization.lang("Move the caret down"), "ctrl+N", KeyBindingCategory.EDIT),
++    EMACS_CAPITALIZE("Emacs capitalize next word", Localization.lang("Capitalize the next word"), "alt+C", KeyBindingCategory.EDIT),
++    EMACS_LOWERCASE("Emacs lowercase next word", Localization.lang("Make all characters in the next word lowercase"), "alt+L", KeyBindingCategory.EDIT),
++    EMACS_UPPERCASE("Emacs uppercase next word", Localization.lang("Make all characters in the next word uppercase"), "alt+U", KeyBindingCategory.EDIT),
++    EMACS_KILLLINE("Emacs remove line", Localization.lang("Remove words after the cursor"), "ctrl+K", KeyBindingCategory.EDIT),
++    EMACS_KILLWORD("Emacs remove the next word", Localization.lang("Remove the next word in the line"), "alt+D", KeyBindingCategory.EDIT),
++    EMACS_BACKWARDKILLWORD("Emacs remove the previous word", Localization.lang("Remove the previous word in the line"), "alt+DELETE", KeyBindingCategory.EDIT),
+ 
+     ABBREVIATE("Abbreviate", Localization.lang("Abbreviate journal names"), "ctrl+alt+A", KeyBindingCategory.TOOLS),
+     AUTOGENERATE_BIBTEX_KEYS("Autogenerate BibTeX keys", Localization.lang("Autogenerate BibTeX keys"), "ctrl+G", KeyBindingCategory.QUALITY),
+diff --git a/src/main/java/org/jabref/gui/preferences/EntryEditorTab.fxml b/src/main/java/org/jabref/gui/preferences/EntryEditorTab.fxml
+index 4458fb6ee..8741483ea 100644
+--- a/src/main/java/org/jabref/gui/preferences/EntryEditorTab.fxml
++++ b/src/main/java/org/jabref/gui/preferences/EntryEditorTab.fxml
+@@ -27,7 +27,27 @@
+     </CheckBox>
+     <CheckBox fx:id="enableLatexCitationsTab" text="%Show 'LaTeX Citations' tab"/>
+     <CheckBox fx:id="enableValidation" text="%Show validation messages"/>
+-
++    <CheckBox fx:id="enableEmacsKeyBindings" text="%Use Emacs key bindings"/>
++    <CheckBox fx:id="enableEmacsRebindCA" text="%Rebind C-a, too" disable="${!enableEmacsKeyBindings.selected}">
++        <padding>
++            <Insets left="20.0"/>
++        </padding>
++    </CheckBox>
++    <CheckBox fx:id="enableEmacsRebindCF" text="%Rebind C-f, too" disable="${!enableEmacsKeyBindings.selected}">
++        <padding>
++            <Insets left="20.0"/>
++        </padding>
++    </CheckBox>
++    <CheckBox fx:id="enableEmacsRebindCN" text="%Rebind C-n, too" disable="${!enableEmacsKeyBindings.selected}">
++        <padding>
++            <Insets left="20.0"/>
++        </padding>
++    </CheckBox>
++    <CheckBox fx:id="enableEmacsRebindAU" text="%Rebind A-u, too" disable="${!enableEmacsKeyBindings.selected}">
++        <padding>
++            <Insets left="20.0"/>
++        </padding>
++    </CheckBox>
+     <Label styleClass="sectionHeader" text="%Autocompletion"/>
+     <CheckBox fx:id="enableAutoComplete" text="%Use autocompletion"/>
+     <VBox spacing="10.0">
+diff --git a/src/main/java/org/jabref/gui/preferences/EntryEditorTabView.java b/src/main/java/org/jabref/gui/preferences/EntryEditorTabView.java
+index 78b30681f..cf210d8cf 100644
+--- a/src/main/java/org/jabref/gui/preferences/EntryEditorTabView.java
++++ b/src/main/java/org/jabref/gui/preferences/EntryEditorTabView.java
+@@ -19,6 +19,11 @@ public class EntryEditorTabView extends AbstractPreferenceTabView<EntryEditorTab
+     @FXML private CheckBox enableLatexCitationsTab;
+     @FXML private CheckBox enableValidation;
+     @FXML private CheckBox enableAutoComplete;
++    @FXML private CheckBox enableEmacsKeyBindings;
++    @FXML private CheckBox enableEmacsRebindCA;
++    @FXML private CheckBox enableEmacsRebindCF;
++    @FXML private CheckBox enableEmacsRebindCN;
++    @FXML private CheckBox enableEmacsRebindAU;
+     @FXML private TextField autoCompleteFields;
+     @FXML private RadioButton autoCompleteFirstLast;
+     @FXML private RadioButton autoCompleteLastFirst;
+@@ -48,6 +53,11 @@ public class EntryEditorTabView extends AbstractPreferenceTabView<EntryEditorTab
+         enableLatexCitationsTab.selectedProperty().bindBidirectional(viewModel.enableLatexCitationsTabProperty());
+         enableValidation.selectedProperty().bindBidirectional(viewModel.enableValidationProperty());
+         enableAutoComplete.selectedProperty().bindBidirectional(viewModel.enableAutoCompleteProperty());
++        enableEmacsKeyBindings.selectedProperty().bindBidirectional(viewModel.enableEmacsKeyBindingsProperty());
++        enableEmacsRebindCA.selectedProperty().bindBidirectional(viewModel.enableEmacsRebindCAProperty());
++        enableEmacsRebindCF.selectedProperty().bindBidirectional(viewModel.enableEmacsRebindCFProperty());
++        enableEmacsRebindCN.selectedProperty().bindBidirectional(viewModel.enableEmacsRebindCNProperty());
++        enableEmacsRebindAU.selectedProperty().bindBidirectional(viewModel.enableEmacsRebindAUProperty());
+         autoCompleteFields.textProperty().bindBidirectional(viewModel.autoCompleteFieldsProperty());
+         autoCompleteFirstLast.selectedProperty().bindBidirectional(viewModel.autoCompleteFirstLastProperty());
+         autoCompleteLastFirst.selectedProperty().bindBidirectional(viewModel.autoCompleteLastFirstProperty());
+diff --git a/src/main/java/org/jabref/gui/preferences/EntryEditorTabViewModel.java b/src/main/java/org/jabref/gui/preferences/EntryEditorTabViewModel.java
+index 6eaa08a10..948de1cbb 100644
+--- a/src/main/java/org/jabref/gui/preferences/EntryEditorTabViewModel.java
++++ b/src/main/java/org/jabref/gui/preferences/EntryEditorTabViewModel.java
+@@ -32,6 +32,11 @@ public class EntryEditorTabViewModel implements PreferenceTabViewModel {
+     private final BooleanProperty firstNameModeAbbreviatedProperty = new SimpleBooleanProperty();
+     private final BooleanProperty firstNameModeFullProperty = new SimpleBooleanProperty();
+     private final BooleanProperty firstNameModeBothProperty = new SimpleBooleanProperty();
++    private final BooleanProperty enableEmacsKeyBindingsProperty = new SimpleBooleanProperty();
++    private final BooleanProperty enableEmacsRebindCAProperty = new SimpleBooleanProperty();
++    private final BooleanProperty enableEmacsRebindCFProperty = new SimpleBooleanProperty();
++    private final BooleanProperty enableEmacsRebindCNProperty = new SimpleBooleanProperty();
++    private final BooleanProperty enableEmacsRebindAUProperty = new SimpleBooleanProperty();
+ 
+     private AutoCompletePreferences autoCompletePreferences;
+ 
+@@ -52,6 +57,11 @@ public class EntryEditorTabViewModel implements PreferenceTabViewModel {
+         acceptRecommendationsProperty.setValue(preferences.getBoolean(JabRefPreferences.ACCEPT_RECOMMENDATIONS));
+         enableLatexCitationsTabProperty.setValue(preferences.getBoolean(JabRefPreferences.SHOW_LATEX_CITATIONS));
+         enableValidationProperty.setValue(preferences.getBoolean(JabRefPreferences.VALIDATE_IN_ENTRY_EDITOR));
++        enableEmacsKeyBindingsProperty.setValue(preferences.getBoolean(JabRefPreferences.EDITOR_EMACS_KEYBINDINGS));
++        enableEmacsRebindCAProperty.setValue(preferences.getBoolean(JabRefPreferences.EDITOR_EMACS_KEYBINDINGS_REBIND_CA));
++        enableEmacsRebindCFProperty.setValue(preferences.getBoolean(JabRefPreferences.EDITOR_EMACS_KEYBINDINGS_REBIND_CF));
++        enableEmacsRebindCNProperty.setValue(preferences.getBoolean(JabRefPreferences.EDITOR_EMACS_KEYBINDINGS_REBIND_CN));
++        enableEmacsRebindAUProperty.setValue(preferences.getBoolean(JabRefPreferences.EDITOR_EMACS_KEYBINDINGS_REBIND_AU));
+         enableAutoCompleteProperty.setValue(autoCompletePreferences.shouldAutoComplete());
+         autoCompleteFieldsProperty.setValue(autoCompletePreferences.getCompleteNamesAsString());
+ 
+@@ -84,6 +94,11 @@ public class EntryEditorTabViewModel implements PreferenceTabViewModel {
+         preferences.putBoolean(JabRefPreferences.ACCEPT_RECOMMENDATIONS, acceptRecommendationsProperty.getValue());
+         preferences.putBoolean(JabRefPreferences.SHOW_LATEX_CITATIONS, enableLatexCitationsTabProperty.getValue());
+         preferences.putBoolean(JabRefPreferences.VALIDATE_IN_ENTRY_EDITOR, enableValidationProperty.getValue());
++        preferences.putBoolean(JabRefPreferences.EDITOR_EMACS_KEYBINDINGS, enableEmacsKeyBindingsProperty.getValue());
++        preferences.putBoolean(JabRefPreferences.EDITOR_EMACS_KEYBINDINGS_REBIND_CA, enableEmacsRebindCAProperty.getValue());
++        preferences.putBoolean(JabRefPreferences.EDITOR_EMACS_KEYBINDINGS_REBIND_CF, enableEmacsRebindCFProperty.getValue());
++        preferences.putBoolean(JabRefPreferences.EDITOR_EMACS_KEYBINDINGS_REBIND_CN, enableEmacsRebindCNProperty.getValue());
++        preferences.putBoolean(JabRefPreferences.EDITOR_EMACS_KEYBINDINGS_REBIND_AU, enableEmacsRebindAUProperty.getValue());
+ 
+         autoCompletePreferences.setShouldAutoComplete(enableAutoCompleteProperty.getValue());
+         autoCompletePreferences.setCompleteNames(autoCompleteFieldsProperty.getValue());
+@@ -148,4 +163,15 @@ public class EntryEditorTabViewModel implements PreferenceTabViewModel {
+     public BooleanProperty firstNameModeFullProperty() { return firstNameModeFullProperty; }
+ 
+     public BooleanProperty firstNameModeBothProperty() { return firstNameModeBothProperty; }
++
++    public BooleanProperty enableEmacsKeyBindingsProperty() { return enableEmacsKeyBindingsProperty; }
++
++    public BooleanProperty enableEmacsRebindCAProperty() { return enableEmacsRebindCAProperty; }
++
++    public BooleanProperty enableEmacsRebindCFProperty() { return enableEmacsRebindCFProperty; }
++
++    public BooleanProperty enableEmacsRebindCNProperty() { return enableEmacsRebindCNProperty; }
++
++    public BooleanProperty enableEmacsRebindAUProperty() { return enableEmacsRebindAUProperty; }
+ }
++
+diff --git a/src/main/java/org/jabref/logic/util/strings/EmacsStringManipulator.java b/src/main/java/org/jabref/logic/util/strings/EmacsStringManipulator.java
+new file mode 100644
+index 000000000..4f2c72a97
+--- /dev/null
++++ b/src/main/java/org/jabref/logic/util/strings/EmacsStringManipulator.java
+@@ -0,0 +1,178 @@
++package org.jabref.logic.util.strings;
++import org.jabref.model.util.ResultingEmacsState;
++
++public class EmacsStringManipulator {
++    private enum LetterCase {
++        UPPER,
++        LOWER,
++        CAPITALIZED
++    }
++
++    private enum Direction {
++        NEXT, PREVIOUS
++    }
++
++    private static ResultingEmacsState setNextWordsCase(String text, int pos, LetterCase targetCase) {
++        StringBuilder res = new StringBuilder();
++
++        boolean firstLetter = true;
++        int i = pos;
++        boolean firstLoop = true;
++        StringBuilder newWordBuilder = new StringBuilder();
++        for (; i < text.length(); i++) {
++            // Swallow whitespace
++            while (firstLoop && i < text.length() && !String.valueOf(text.charAt(i)).matches("\\w")) {
++                newWordBuilder.append(text.charAt(i));
++                i++;
++            }
++            if (i >= text.length()) {
++                break;
++            }
++            if (firstLoop) {
++                firstLoop = false;
++            }
++            char currentChar = text.charAt(i);
++            if (String.valueOf(currentChar).matches("\\w")) {
++                switch (targetCase) {
++                    case UPPER:
++                        newWordBuilder.append(Character.toUpperCase(currentChar));
++                        break;
++                    case LOWER:
++                        newWordBuilder.append(Character.toLowerCase(currentChar));
++                        break;
++                    case CAPITALIZED:
++                        if (firstLetter) {
++                            newWordBuilder.append(Character.toUpperCase(currentChar));
++                            firstLetter = false;
++                        } else {
++                            newWordBuilder.append(Character.toLowerCase(currentChar));
++                        }
++                        break;
++                }
++            } else {
++                // We have reached the word boundary.
++                break;
++            }
++        }
++        res.append(text, 0, pos);
++        res.append(newWordBuilder);
++        res.append(text, i, text.length());
++
++        return new ResultingEmacsState(i, res.toString());
++    }
++
++    /**
++     * Delete all characters in a string from the given position to the next word boundary.
++     *
++     * @param pos The index to start from.
++     * @param text The text to manipulate.
++     * @param dir The direction to search.
++     * @return The resulting text.
++     */
++    public static ResultingEmacsState deleteUntilWordBoundary(int pos, String text, Direction dir) {
++        StringBuilder res = new StringBuilder();
++        int offset;
++        int wordBreak;
++        switch (dir) {
++            case NEXT:
++                res.append(text, 0, pos);
++                offset = 1;
++                wordBreak = text.length();
++                break;
++            case PREVIOUS:
++                res.append(text, pos, text.length());
++                offset = -1;
++                wordBreak = 0;
++                break;
++            default:
++                throw new AssertionError("Missing case in switch deleteUntilWordBoundary");
++        }
++
++        for (int i = pos; i < text.length() && i >= 0; i += offset) {
++            if (i == pos) {
++                // Swallow whitespace until we hit a word character or newline.
++                while (i < text.length()
++                        && i >= 0
++                        && !String.valueOf(text.charAt(i)).matches("\\w|[\\r\\n]")) {
++                    i += offset;
++                }
++            }
++            if (!(i < text.length() && i >= 0) || !String.valueOf(text.charAt(i)).matches("\\w")) {
++                wordBreak = i;
++                break;
++            }
++        }
++        int caretPosition;
++        if (dir == Direction.NEXT) {
++            res.append(text, wordBreak, text.length());
++            // Since we deleted forward, we're in the right place already.
++            caretPosition = pos;
++
++        } else {
++            // Since we deleted backwards, we need to move the caret appropriately.
++            // We need to protect against having stepped beyond the string during the while-loop.
++            if (wordBreak != -1) {
++                res.append(text, 0, wordBreak);
++                caretPosition = wordBreak;
++            } else {
++                caretPosition = 0;
++            }
++        }
++        return new ResultingEmacsState(caretPosition, res.toString());
++    }
++
++    /**
++     * Capitalize the next word on the right side of the cursor.
++     *
++     * @param pos the position of the cursor
++     * @param text String to analyze
++     * @return String the result text
++     */
++    public static ResultingEmacsState capitalize(int pos, String text) {
++        return setNextWordsCase(text, pos, LetterCase.CAPITALIZED);
++    }
++
++    /**
++     * Make all characters in the next word uppercase.
++     *
++     * @param pos the position of the cursor
++     * @param text String to analyze
++     * @return String the result text
++     */
++    public static ResultingEmacsState uppercase(int pos, String text) {
++        return setNextWordsCase(text, pos, LetterCase.UPPER);
++    }
++
++    /**
++     * Make all characters in the next word lowercase.
++     *
++     * @param pos the position of the cursor
++     * @param text String to analyze
++     * @return String the result text
++     */
++    public static ResultingEmacsState lowercase(int pos, String text) {
++        return setNextWordsCase(text, pos, LetterCase.LOWER);
++    }
++
++    /**
++     * Remove the next word on the right side of the cursor.
++     *
++     * @param pos the position of the cursor
++     * @param text String to analyze
++     * @return String the result text
++     */
++    public static ResultingEmacsState killWord(int pos, String text) {
++        return deleteUntilWordBoundary(pos, text, Direction.NEXT);
++    }
++
++    /**
++     * Remove the previous word on the left side of the cursor.
++     *
++     * @param pos the position of the cursor
++     * @param text String to analyze
++     * @return String the result text
++     */
++    public static ResultingEmacsState backwardKillWord(int pos, String text) {
++        return deleteUntilWordBoundary(pos, text, Direction.PREVIOUS);
++    }
++}
+diff --git a/src/main/java/org/jabref/model/util/ResultingEmacsState.java b/src/main/java/org/jabref/model/util/ResultingEmacsState.java
+new file mode 100644
+index 000000000..b65acf6d2
+--- /dev/null
++++ b/src/main/java/org/jabref/model/util/ResultingEmacsState.java
+@@ -0,0 +1,12 @@
++package org.jabref.model.util;
++
++public class ResultingEmacsState {
++    public final int caretPos;
++    public final String text;
++
++
++    public ResultingEmacsState(int pos, String text) {
++        this.caretPos = pos;
++        this.text = text;
++    }
++}
+diff --git a/src/main/java/org/jabref/preferences/JabRefPreferences.java b/src/main/java/org/jabref/preferences/JabRefPreferences.java
+index 080376979..a0e413a9b 100644
+--- a/src/main/java/org/jabref/preferences/JabRefPreferences.java
++++ b/src/main/java/org/jabref/preferences/JabRefPreferences.java
+@@ -200,6 +200,8 @@ public class JabRefPreferences implements PreferencesService {
+     public static final String EDITOR_EMACS_KEYBINDINGS = "editorEMACSkeyBindings";
+     public static final String EDITOR_EMACS_KEYBINDINGS_REBIND_CA = "editorEMACSkeyBindingsRebindCA";
+     public static final String EDITOR_EMACS_KEYBINDINGS_REBIND_CF = "editorEMACSkeyBindingsRebindCF";
++    public static final String EDITOR_EMACS_KEYBINDINGS_REBIND_CN = "editorEMACSkeyBindingsRebindCN";
++    public static final String EDITOR_EMACS_KEYBINDINGS_REBIND_AU = "editorEMACSkeyBindingsRebindAU";
+     public static final String GROUPS_DEFAULT_FIELD = "groupsDefaultField";
+ 
+     public static final String KEYWORD_SEPARATOR = "groupKeywordSeparator";
+@@ -567,6 +569,8 @@ public class JabRefPreferences implements PreferencesService {
+         defaults.put(EDITOR_EMACS_KEYBINDINGS, Boolean.FALSE);
+         defaults.put(EDITOR_EMACS_KEYBINDINGS_REBIND_CA, Boolean.TRUE);
+         defaults.put(EDITOR_EMACS_KEYBINDINGS_REBIND_CF, Boolean.TRUE);
++        defaults.put(EDITOR_EMACS_KEYBINDINGS_REBIND_CN, Boolean.TRUE);
++        defaults.put(EDITOR_EMACS_KEYBINDINGS_REBIND_AU, Boolean.TRUE);
+         defaults.put(AUTO_COMPLETE, Boolean.FALSE);
+         defaults.put(AUTOCOMPLETER_FIRSTNAME_MODE, AutoCompleteFirstNameMode.BOTH.name());
+         defaults.put(AUTOCOMPLETER_FIRST_LAST, Boolean.FALSE); // "Autocomplete names in 'Firstname Lastname' format only"
+diff --git a/src/main/resources/l10n/JabRef_en.properties b/src/main/resources/l10n/JabRef_en.properties
+index 5e1bd848d..70253228a 100644
+--- a/src/main/resources/l10n/JabRef_en.properties
++++ b/src/main/resources/l10n/JabRef_en.properties
+@@ -673,6 +673,14 @@ Quit\ JabRef=Quit JabRef
+ 
+ Read\ only=Read only
+ 
++Rebind\ C-a,\ too=Rebind C-a, too
++
++Rebind\ C-f,\ too=Rebind C-f, too
++
++Rebind\ C-n,\ too=Rebind C-n, too
++
++Rebind\ A-u,\ too=Rebind A-u, too
++
+ Redo=Redo
+ 
+ Refine\ supergroup\:\ When\ selected,\ view\ entries\ contained\ in\ both\ this\ group\ and\ its\ supergroup=Refine supergroup: When selected, view entries contained in both this group and its supergroup
+@@ -903,6 +911,8 @@ Upgrade\ external\ PDF/PS\ links\ to\ use\ the\ '%0'\ field.=Upgrade external PD
+ usage=usage
+ Use\ autocompletion=Use autocompletion
+ 
++Use\ Emacs\ key\ bindings= Use Emacs key bindings
++
+ Use\ regular\ expression\ search=Use regular expression search
+ 
+ Username=Username
+@@ -2115,3 +2125,19 @@ Optional=Optional
+ Required=Required
+ Entry\ type\ cannot\ be\ empty.\ Please\ enter\ a\ name.=Entry type cannot be empty. Please enter a name.
+ Field\ cannot\ be\ empty.\ Please\ enter\ a\ name.=Field cannot be empty. Please enter a name.
++
++Delete\ text=Delete text
++Move\ caret\ left=Move caret left
++Move\ caret\ right=Move caret right
++Move\ caret\ to\ beginning=Move caret to beginning
++Move\ caret\ to\ end=Move caret to end
++Move\ the\ caret\ down=Move the caret down
++Move\ the\ caret\ to\ the\ beginning\ of\ the\ document=Move the caret to the beginning of the document
++Move\ the\ caret\ to\ the\ end\ of\ the\ document=Move the caret to the end of the document
++Move\ the\ caret\ up=Move the caret up
++Capitalize\ the\ next\ word=Capitalize the next word
++Make\ all\ characters\ in\ the\ next\ word\ lowercase=Make all characters in the next word lowercase
++Make\ all\ characters\ in\ the\ next\ word\ uppercase=Make all characters in the next word uppercase
++Remove\ all\ the\ words\ in\ the\ line=Remove all the words in the line
++Remove\ the\ next\ word\ in\ the\ line=Remove the next word in the line
++Remove\ the\ previous\ word\ in\ the\ line=Remove the previous word in the line
+
+
+
+```
+
+</details>
 
 The fix can be copied or linked to (git diff).
 
