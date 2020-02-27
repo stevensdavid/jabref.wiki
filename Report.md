@@ -34,22 +34,22 @@ JabRef is an open-source, cross-platform citation and reference management tool.
 
 > Did it build and run as documented?
 * Yes.
-    
+
 > See the assignment for details; if everything works out of the box,
 there is no need to write much here. If the first project(s) you picked
 ended up being unsuitable, you can describe the "onboarding experience"
 for each project, along with reason(s) why you changed to a different one.
 
 > Did you have to install a lot of additional tools to build the software?
-* No, the project used a gradle wrapper which took care of the different dependencies. The only thing we had to supply on our own was Java 13. 
+* No, the project used a gradle wrapper which took care of the different dependencies. The only thing we had to supply on our own was Java 13.
 
 > Did the build conclude automatically without errors?
 * The build passed without errors.
 
 > How well do examples and tests run on your system(s)?
-* All tests concluded without errors on Linux and Windows, while one single test failed on mac. 
+* All tests concluded without errors on Linux and Windows, while one single test failed on mac.
 
-We also investigated a number of other projects, but other main contestors to Jabref was Zulip and Youtube-dl. Zulip was discarded, since it was not possible to run it locally, while Youtube-dl was deemed a bit too unstructured in it's dealings with issues (a lot of them were requests from users). 
+We also investigated a number of other projects, but other main contestors to Jabref was Zulip and Youtube-dl. Zulip was discarded, since it was not possible to run it locally, while Youtube-dl was deemed a bit too unstructured in it's dealings with issues (a lot of them were requests from users).
 
 
 ## UML class diagram and its description
@@ -74,7 +74,7 @@ Summary in one or two sentences
 - 6015FR2 *Special character support*: The ShortScience querying functionality should support reserved special URL characters as defined by RFC3986.
 
 Optional (point 3): trace tests to requirements.
-- 6015FR1 is tested through `getShortScienceSearchURLLinksToSearchResults` and `getShortScienceSearchURLReturnsEmptyOnMissingTitle`. 
+- 6015FR1 is tested through `getShortScienceSearchURLLinksToSearchResults` and `getShortScienceSearchURLReturnsEmptyOnMissingTitle`.
 - 6015FR2 is tested through `getShortScienceSearchURLEncodesSpecialCharacters`.
 
 #### Existing test cases relating to refactored code
@@ -266,9 +266,9 @@ index 441c1698e..8937fcd83 100644
          contextMenu.getItems().add(factory.createMenuItem(StandardActions.OPEN_EXTERNAL_FILE, new OpenExternalFileAction(dialogService, stateManager, preferencesService)));
          contextMenu.getItems().add(factory.createMenuItem(StandardActions.OPEN_URL, new OpenUrlAction(dialogService, stateManager)));
 +        contextMenu.getItems().add(factory.createMenuItem(StandardActions.OPEN_SHORTSCIENCE, new OpenShortScienceAction(dialogService, stateManager)));
- 
+
          contextMenu.getItems().add(new SeparatorMenuItem());
- 
+
 diff --git a/src/main/resources/l10n/JabRef_en.properties b/src/main/resources/l10n/JabRef_en.properties
 index 52d29e224..96af670ff 100644
 --- a/src/main/resources/l10n/JabRef_en.properties
@@ -393,8 +393,9 @@ Summary in one or two sentences
 
 - 5888FR14 *Solve synchronize conflicts*: The user should be able to solve conflicts between local and remote BibTeX entries.
 
-- 5888FR15 *Download documents*: The user should be able to solve conflicts between local and remote BibTeX entries.
+- 5888FR15 *Download documents*: The user should be able to download their documents BibTeX entries.
 
+- 5888FR16 *Proxy settings*: The user should be able to access BibSonomy features via a proxy.
 
 
 Optional (point 3): trace tests to requirements.
