@@ -379,12 +379,23 @@ Summary in one or two sentences
 
 - 5888FR6 *Fetch new entries via BibSonomy Tag Search*: The user should be able to fetch new bibliographic entries via Tag Search from BibSonomy.
 
+- 5888FR6 *Set source of Tag Cloud*: The user should be able to specify the source of the tags, i.e. tags from the user, a group the user is a part of or all users.
 
 - 5888FR7 *Fetch new entries via the BibSonomy Tag Cloud*: The user should be able to fetch new bibliographic entries via the Tag Cloud from BibSonomy.
 
-- 5888FR8 *Filter through new entries*: The user should be able to filter through and select/deselect entries to import.
+- 5888FR8 *Present new entries*: The user should be presented with the found entries in some manner.
 
-- 5888FR9 *Import new entries*: The user should be able to import the new entries.
+- 5888FR8 *Select new entries*: The user should be able to select entries to import.
+
+- 5888FR8 *Deselect new entries*: The user should be able to deselect entries, i.e. discarding them from the list of entries to import.
+
+- 5888FR8 *Deselect duplicate entries*: The user should be able to deselect duplicate entries.
+
+- 5888FR8 *Delete new entries*: The user should be able to remove entries from the list of possible entries to import.
+
+- 5888FR8 *Delete new entries*: The user should be able easily generate a BibTeX key for the new entries.
+
+- 5888FR9 *Import new entries*: The user should be able to import selected entries.
 
 - 5888FR10 *Cancel import*: The user should be able to abort the importing of the new entries.
 
