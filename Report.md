@@ -63,12 +63,6 @@ for each project, along with reason(s) why you changed to a different one.
 We also investigated a number of other projects, but other main contestors to Jabref was Zulip and Youtube-dl. Zulip was discarded, since it was not possible to run it locally, while Youtube-dl was deemed a bit too unstructured in it's dealings with issues (a lot of them were requests from users).
 
 
-## UML class diagram and its description
-
-Optional (point 1): Architectural overview.
-
-Optional (point 2): relation to design pattern(s).
-
 ## Selected issue(s)
 
 ### Integrate ShortScience #6015
