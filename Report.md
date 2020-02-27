@@ -39,22 +39,22 @@ JabRef is an open-source, cross-platform citation and reference management tool.
 
 > Did it build and run as documented?
 * Yes.
-    
+
 > See the assignment for details; if everything works out of the box,
 there is no need to write much here. If the first project(s) you picked
 ended up being unsuitable, you can describe the "onboarding experience"
 for each project, along with reason(s) why you changed to a different one.
 
 > Did you have to install a lot of additional tools to build the software?
-* No, the project used a gradle wrapper which took care of the different dependencies. The only thing we had to supply on our own was Java 13. 
+* No, the project used a gradle wrapper which took care of the different dependencies. The only thing we had to supply on our own was Java 13.
 
 > Did the build conclude automatically without errors?
 * The build passed without errors.
 
 > How well do examples and tests run on your system(s)?
-* All tests concluded without errors on Linux and Windows, while one single test failed on mac. 
+* All tests concluded without errors on Linux and Windows, while one single test failed on mac.
 
-We also investigated a number of other projects, but other main contestors to Jabref was Zulip and Youtube-dl. Zulip was discarded, since it was not possible to run it locally, while Youtube-dl was deemed a bit too unstructured in it's dealings with issues (a lot of them were requests from users). 
+We also investigated a number of other projects, but other main contestors to Jabref was Zulip and Youtube-dl. Zulip was discarded, since it was not possible to run it locally, while Youtube-dl was deemed a bit too unstructured in it's dealings with issues (a lot of them were requests from users).
 
 
 ## UML class diagram and its description
@@ -79,7 +79,7 @@ Summary in one or two sentences
 - 6015FR2 *Special character support*: The ShortScience querying functionality should support reserved special URL characters as defined by RFC3986.
 
 Optional (point 3): trace tests to requirements.
-- 6015FR1 is tested through `getShortScienceSearchURLLinksToSearchResults` and `getShortScienceSearchURLReturnsEmptyOnMissingTitle`. 
+- 6015FR1 is tested through `getShortScienceSearchURLLinksToSearchResults` and `getShortScienceSearchURLReturnsEmptyOnMissingTitle`.
 - 6015FR2 is tested through `getShortScienceSearchURLEncodesSpecialCharacters`.
 
 #### Existing test cases relating to refactored code
@@ -271,9 +271,9 @@ index 441c1698e..8937fcd83 100644
          contextMenu.getItems().add(factory.createMenuItem(StandardActions.OPEN_EXTERNAL_FILE, new OpenExternalFileAction(dialogService, stateManager, preferencesService)));
          contextMenu.getItems().add(factory.createMenuItem(StandardActions.OPEN_URL, new OpenUrlAction(dialogService, stateManager)));
 +        contextMenu.getItems().add(factory.createMenuItem(StandardActions.OPEN_SHORTSCIENCE, new OpenShortScienceAction(dialogService, stateManager)));
- 
+
          contextMenu.getItems().add(new SeparatorMenuItem());
- 
+
 diff --git a/src/main/resources/l10n/JabRef_en.properties b/src/main/resources/l10n/JabRef_en.properties
 index 52d29e224..96af670ff 100644
 --- a/src/main/resources/l10n/JabRef_en.properties
@@ -353,23 +353,58 @@ index 000000000..facf9cc95
 </details>
 The fix can be copied or linked to (git diff).
 
-[PR is open towards JabRef](https://github.com/JabRef/jabref/pull/6018) 
+[PR is open towards JabRef](https://github.com/JabRef/jabref/pull/6018)
 
 Optional (point 4): the patch is clean.
 
 Optional (point 5): considered for acceptance (passes all automated checks).
 </details>
 
-### Integrate BibSonomy #5888
+### Integrate BibSonomy [#5888](https://github.com/JabRef/jabref/issues/5888)
 <details>
 <summary>Title: Integrate BibSonomy #5888</summary>
 
 URL: https://github.com/JabRef/jabref/issues/5888
 
 Summary in one or two sentences
-* To integrate BibSonomy.org which is a tool to collect bibliographic information.
+* To integrate BibSonomy.org which is a tool to collect bibliographic information. This functionality was implemented via a no longer supported plugin in a previous version of JabRef (since version 2.12, plugin support was removed).
 
 #### Requirements affected by functionality being refactored
+- 5888FR1 *Set BibSonomy credentials*: The user should be able to use their own BibSonomy username and API key
+
+- 5888FR2 *Set preferences for BibSonomy Tag Cloud*: The user should be able to set the size, ordering and source (the user/all users/BibSonomy group) for the Tag Cloud.
+
+- 5888FR3 *Set preferences for fetching new BibSonomy entries*: The user should be able to customize options for how the fetching of new entries is handled.
+
+- 5888FR4 *Set default visibility for BibSonomy entries*: The user should be able to specify whether or not the entires should be available to the public or not.
+
+- 5888FR5 *Set visibility for extra fields for BibSonomy entries*: The user should be able to choose extra fields to show in the Extra tab in the entry editor.
+
+- 5888FR6 *Fetch new entries via BibSonomy Full Text Search*: The user should be able to fetch new bibliographic entries via Full Text Search from BibSonomy.
+
+- 5888FR6 *Fetch new entries via BibSonomy Tag Search*: The user should be able to fetch new bibliographic entries via Tag Search from BibSonomy.
+
+
+- 5888FR7 *Fetch new entries via the BibSonomy Tag Cloud*: The user should be able to fetch new bibliographic entries via the Tag Cloud from BibSonomy.
+
+- 5888FR8 *Filter through new entries*: The user should be able to filter through and select/deselect entries to import.
+
+- 5888FR9 *Import new entries*: The user should be able to import the new entries.
+
+- 5888FR10 *Cancel import*: The user should be able to abort the importing of the new entries.
+
+- 5888FR11 *Export entries to BibSonomy*: The user should be able to export their collection to BibSonomy.
+
+- 5888FR12 *Delete entries from BibSonomy publication collection*: The user should be able to remove entries from their personal collection on BibSonomy.
+
+- 5888FR13 *Synchronize local and remote BibSonomy publication collection*: The user should be able to synchronize their local and remote BibTeX entries.
+
+- 5888FR14 *Solve synchronize conflicts*: The user should be able to solve conflicts between local and remote BibTeX entries.
+
+- 5888FR15 *Download documents*: The user should be able to download their documents BibTeX entries.
+
+- 5888FR16 *Proxy settings*: The user should be able to access BibSonomy features via a proxy.
+
 
 Optional (point 3): trace tests to requirements.
 
