@@ -2,7 +2,6 @@
 
 - [Project](#project)
 - [Onboarding experience](#onboarding-experience)
-- [UML class diagram and its description](#uml-class-diagram-and-its-description)
 - [Selected issue(s)](#selected-issues)
   - [Integrate ShortScience #6015](#integrate-shortscience-6015)
     - [Requirements affected by functionality being refactored](#requirements-affected-by-functionality-being-refactored)
