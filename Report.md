@@ -483,9 +483,9 @@ Summary in one or two sentences
 
 #### Requirements affected by functionality being refactored
 
-- 6017FR01 *Toggle the use of Emacs key bindings**: The functionality to use the Emacs key bindings should be able to be toggled on and off.
+- 6017FR01 *Toggle the use of Emacs key bindings*: The functionality to use the Emacs key bindings should be able to be toggled on and off.
 
-- 6017FR02 *Toggle the use of conflicting Emacs key bindings**: The functionality to use Emacs key bindings that conflict with standard shortcuts, should be able to be toggled on and off.
+- 6017FR02 *Toggle the use of conflicting Emacs key bindings*: The functionality to use Emacs key bindings that conflict with standard shortcuts, should be able to be toggled on and off.
 
 - 6017FR03 *Ctrl + F (move cursor right one step)*: Pressing the key combination Ctrl + F should move the cursor one step right when in a text-field.
 
