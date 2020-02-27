@@ -12,14 +12,19 @@
   - [Integrate BibSonomy #5888](#integrate-bibsonomy-5888)
     - [Requirements affected by functionality being refactored](#requirements-affected-by-functionality-being-refactored-1)
     - [Existing test cases relating to refactored code](#existing-test-cases-relating-to-refactored-code-1)
+      - [Frontend](#frontend)
+      - [Backend](#backend)
     - [Test results](#test-results-1)
     - [Patch/fix](#patchfix-1)
+    - [Work plan](#work-plan)
   - [Keyboard shortcuts for data entry/editing #6017](#keyboard-shortcuts-for-data-entryediting-6017)
     - [Requirements affected by functionality being refactored](#requirements-affected-by-functionality-being-refactored-2)
     - [Existing test cases relating to refactored code](#existing-test-cases-relating-to-refactored-code-2)
     - [Test results](#test-results-2)
     - [Patch/fix](#patchfix-2)
     - [UML Class Diagram](#uml-class-diagram)
+      - [Before implementation:](#before-implementation)
+      - [After implementation:](#after-implementation)
 - [Effort spent](#effort-spent)
   - [David](#david)
   - [Felix](#felix)
@@ -535,10 +540,10 @@ Optional (point 5): considered for acceptance (passes all automated checks).
 
 #### UML Class Diagram
 
-Before implementation:
+##### Before implementation:  
 ![before_implementation](UML_Emacs_before.png)
 
-After implementation:
+##### After implementation:  
 ![after_implementation](UML_Emacs_after.png)
 
 </details>
