@@ -513,6 +513,13 @@ Summary in one or two sentences
 
 - 6017FR16 *Alt + DELETE (remove word to the left of the cursor)*: Pressing the key combination Alt + D should remove the word to the left of the cursor's current position in a text-field. If the cursor is in a word, the characters to the left of the cursor in the aformetioned word should be removed.
 
+Optional (point 3): trace tests to requirements.
+- 6017FR11 is tested through `lowercaseEditsTheNextWord`.
+- 6017FR12 is tested through `uppercasePreservesSpace`, `uppercasePreservesNewlines`, `uppercasePreservesTab`, `uppercasePreservesDoubleSpace`, `uppercaseIgnoresTrailingWhitespace` and `uppercasePreservesMixedSpaceNewLineTab`.
+- 6017FR13 is tested through `capitalizePreservesNewlines`.
+- 6017FR15 is tested through `killWordTrimsTrailingWhitespace`, `killWordRemovesFromPositionUpToNextWord` and `killWordRemovesNextWordIfPositionIsInSpace`.
+- 6017FR16 is tested through `backwardsKillWordTrimsPreceedingWhitespace`.
+
 #### Existing test cases relating to refactored code
 
 There are no existing test cases relating to refactored code since this is new functionality.
@@ -669,6 +676,7 @@ index 000000000..b668e7674
 #### Patch/fix
 <details>
 <summary>Patch</summary>
+[git diff](https://github.com/stevensdavid/jabref/pull/10/files)
 
 ```patch
 
@@ -1237,8 +1245,6 @@ index 5e1bd848d..70253228a 100644
 </details>
 
 The fix can be copied or linked to (git diff).
-
-[git diff](https://github.com/stevensdavid/jabref/pull/10/files)
 
 Optional (point 4): the patch is clean.
 
