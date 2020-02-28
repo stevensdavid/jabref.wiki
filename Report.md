@@ -1,36 +1,42 @@
 <h1>Report for assignment 4</h1>
 
-- [Project](#project)
-- [Onboarding experience](#onboarding-experience)
-- [Selected issue(s)](#selected-issues)
-  - [Integrate ShortScience #6015](#integrate-shortscience-6015)
-    - [Requirements affected by functionality being refactored](#requirements-affected-by-functionality-being-refactored)
-    - [Existing test cases relating to refactored code](#existing-test-cases-relating-to-refactored-code)
-    - [Test results](#test-results)
-    - [Patch/fix](#patchfix)
-  - [Integrate BibSonomy #5888](#integrate-bibsonomy-5888)
-    - [Requirements affected by functionality being refactored](#requirements-affected-by-functionality-being-refactored-1)
-    - [Existing test cases relating to refactored code](#existing-test-cases-relating-to-refactored-code-1)
-      - [Frontend](#frontend)
-      - [Backend](#backend)
-    - [Test results](#test-results-1)
-    - [Patch/fix](#patchfix-1)
-    - [Work plan](#work-plan)
-  - [Keyboard shortcuts for data entry/editing #6017](#keyboard-shortcuts-for-data-entryediting-6017)
-    - [Requirements affected by functionality being refactored](#requirements-affected-by-functionality-being-refactored-2)
-    - [Existing test cases relating to refactored code](#existing-test-cases-relating-to-refactored-code-2)
-    - [Test results](#test-results-2)
-    - [Patch/fix](#patchfix-2)
-    - [UML Class Diagram](#uml-class-diagram)
-      - [Before implementation:](#before-implementation)
-      - [After implementation:](#after-implementation)
-- [Effort spent](#effort-spent)
-  - [David](#david)
-  - [Felix](#felix)
-  - [Kristoffer](#kristoffer)
-  - [Meng-Jin](#meng-jin)
-  - [Tommy](#tommy)
-- [Overall experience](#overall-experience)
+1. [Project](#project)
+2. [Onboarding experience](#onboarding-experience)
+3. [Selected issue(s)](#selected-issues)
+   1. [Integrate ShortScience #6015](#integrate-shortscience-6015)
+      1. [Requirements affected by functionality being refactored](#requirements-affected-by-functionality-being-refactored)
+      2. [Existing test cases relating to refactored code](#existing-test-cases-relating-to-refactored-code)
+      3. [Test results](#test-results)
+      4. [Patch/fix](#patchfix)
+      5. [UML Class Diagram](#uml-class-diagram)
+   2. [Integrate BibSonomy #5888](#integrate-bibsonomy-5888)
+      1. [Requirements affected by functionality being refactored](#requirements-affected-by-functionality-being-refactored-1)
+      2. [Existing test cases relating to refactored code](#existing-test-cases-relating-to-refactored-code-1)
+         1. [Frontend](#frontend)
+         2. [Backend](#backend)
+      3. [Test results](#test-results-1)
+      4. [Patch/fix](#patchfix-1)
+      5. [Work plan](#work-plan)
+   3. [Keyboard shortcuts for data entry/editing #6017](#keyboard-shortcuts-for-data-entryediting-6017)
+      1. [Requirements affected by functionality being refactored](#requirements-affected-by-functionality-being-refactored-2)
+      2. [Existing test cases relating to refactored code](#existing-test-cases-relating-to-refactored-code-2)
+      3. [Test results](#test-results-2)
+      4. [Patch/fix](#patchfix-2)
+      5. [UML Class Diagram](#uml-class-diagram-1)
+         1. [Before implementation:](#before-implementation)
+         2. [After implementation:](#after-implementation)
+4. [Effort spent](#effort-spent)
+   1. [David](#david)
+   2. [Felix](#felix)
+   3. [Kristoffer](#kristoffer)
+   4. [Meng-Jin](#meng-jin)
+   5. [Tommy](#tommy)
+5. [Overall experience](#overall-experience)
+   1. [Tommy](#tommy-1)
+   2. [Felix](#felix-1)
+   3. [Kristoffer](#kristoffer-1)
+   4. [David](#david-1)
+   5. [Meng-Jin](#meng-jin-1)
 
 ## Project
 
@@ -99,9 +105,9 @@ The solution consists of a new class, `OpenShortScienceAction`, and some integra
 
 [PR is open and *accepted* towards JabRef](https://github.com/JabRef/jabref/pull/6018)
 
-Optional (point 4): the patch is clean.
+#### UML Class Diagram
 
-Optional (point 5): The PR has been accepted.
+![UML-shortScience](UML_ShortScience_after.png)
 
 </details>
 
@@ -286,7 +292,7 @@ All new tests pass. They test for behavior edge cases in for the emacs comand. S
 
 Optional (point 4): the patch is clean.
 
-Optional (point 5): passes automated checks 
+Optional (point 5): passes automated checks
 
 #### UML Class Diagram
 
@@ -327,21 +333,23 @@ What took time was setting up the project's IntelliJ configuration, including a 
 ### Felix
 For each team member, how much time was spent in
 
-1. plenary discussions/meetings;
+1. plenary discussions/meetings: 2h
 
 2. discussions within parts of the group;
+  * Of course there was some discussions between me and other members, these hours are baked into the other tasks
 
-3. reading documentation;
+3. reading documentation: 2,5h
 
 4. configuration and setup;
 
-5. analyzing code/output;
+5. analyzing code/output: 4h
 
-6. writing documentation;
+6. writing documentation: 16h
 
 7. writing code;
+  * Creating the GUI mockups involved some coding, but since the task was more heavy in the documentation department, I won't overlap time spent here.
 
-8. running code?
+8. running code: 1,5h
 
 For setting up tools and libraries (step 4), enumerate all dependencies
 you took care of and where you spent your time, if that time exceeds
@@ -392,7 +400,7 @@ you took care of and where you spent your time, if that time exceeds
 ### Tommy
 For each team member, how much time was spent in
 
-1. plenary discussions/meetings; 
+1. plenary discussions/meetings;
 
    * 2h
 
@@ -414,7 +422,7 @@ For each team member, how much time was spent in
 
 7. writing code;
 
-    * 8h 
+    * 8h
 
 8. running code?
 
@@ -436,10 +444,10 @@ Personally I have to say that this assignment was quite fun and valuable as well
 This was the most enjoyable lab out of the ones in this course. I really liked actually contributing with something meaningful for a program that people actually use. The main takeaway will probably be how much time is actually spent reading documentation and wrapping your head around big code bases. And the fact that with enough time spent, it's actually possible to get a grip huge amounts of code.
 
 ### David
+I think my main take-away from this project is that open source projects don't have to be scary. Previously I have been a little bit intimidated of the sheer scope of open source software, and felt slightly inadequate. Through this lab and the conversations I've had with the maintainers of the project I've come to realize that everyone has the abilities to help with something in OSS, whether it be documentation or code, and that the people running the projects don't have to be draconian in their reviews. 
+
+I learned the importance of documentation and examining what already exists in a project before writing your own code. This is critical in order to avoid unnecessary duplicate implementations that become huge sources of bugs.
 
 ### Meng-Jin
+
 This is my first time to look into the actual issues in the open source project, which stimulate me to research for the libraries, functions, documentations that I have not digged into before. Besides, by doing this project, I learned that the practical issues are totally different from theoretical ones. To improve my software engineering skills, it is necessary to participate in open source development to gain more experiences of handling real-world problems. I really learned a lot in this project!
-
-Optional (point 6): How would you put your work in context with best software engineering practice?
-
-Optional (point 7): Is there something special you want to mention here?
