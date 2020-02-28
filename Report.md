@@ -300,27 +300,29 @@ Optional (point 5): passes automated checks
 ## Effort spent
 
 ### David
-For each team member, how much time was spent in
+> For each team member, how much time was spent in
 
-1. plenary discussions/meetings;
+1. plenary discussions/meetings: 2 hours
 
-2. discussions within parts of the group;
+2. discussions within parts of the group: 2.5 hours
 
-3. reading documentation;
+3. reading documentation: 5 hours
 
-4. configuration and setup;
+4. configuration and setup: 0.5 hours
 
-5. analyzing code/output;
+5. analyzing code/output: 3 hours
 
-6. writing documentation;
+6. writing documentation: 6.5 hours
 
-7. writing code;
+7. writing code: 10 hours
 
-8. running code?
+8. running code: essentially 0 hours
 
-For setting up tools and libraries (step 4), enumerate all dependencies
-you took care of and where you spent your time, if that time exceeds
-30 minutes.
+> For setting up tools and libraries (step 4), enumerate all dependencies
+> you took care of and where you spent your time, if that time exceeds
+> 30 minutes.
+
+What took time was setting up the project's IntelliJ configuration, including a Java 13 SDK. This was relatively painless, but had to be done on two computers using different operating systems.
 
 ### Felix
 For each team member, how much time was spent in
@@ -367,21 +369,21 @@ For each team member, how much time was spent in
 ### Meng-Jin
 For each team member, how much time was spent in
 
-1. plenary discussions/meetings;
+1. plenary discussions/meetings: 3 hours
 
-2. discussions within parts of the group;
+2. discussions within parts of the group: 1 hours
 
-3. reading documentation;
+3. reading documentation: 5 hours
 
-4. configuration and setup;
+4. configuration and setup: 1 hours
 
-5. analyzing code/output;
+5. analyzing code/output: 5 hours
 
-6. writing documentation;
+6. writing documentation: 1 hours
 
-7. writing code;
+7. writing code: 8 hours
 
-8. running code?
+8. running code: 3 hours
 
 For setting up tools and libraries (step 4), enumerate all dependencies
 you took care of and where you spent your time, if that time exceeds
@@ -390,19 +392,29 @@ you took care of and where you spent your time, if that time exceeds
 ### Tommy
 For each team member, how much time was spent in
 
-1. plenary discussions/meetings;
+1. plenary discussions/meetings; 
+
+   * 2h
 
 2. discussions within parts of the group;
 
 3. reading documentation;
 
+   * 2h
+
 4. configuration and setup;
 
 5. analyzing code/output;
 
+     * 9h
+
 6. writing documentation;
 
+    * 5h
+
 7. writing code;
+
+    * 8h 
 
 8. running code?
 
