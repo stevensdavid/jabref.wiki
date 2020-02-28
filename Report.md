@@ -8,6 +8,7 @@
       2. [Existing test cases relating to refactored code](#existing-test-cases-relating-to-refactored-code)
       3. [Test results](#test-results)
       4. [Patch/fix](#patchfix)
+      5. [UML Class Diagram](#uml-class-diagram)
    2. [Integrate BibSonomy #5888](#integrate-bibsonomy-5888)
       1. [Requirements affected by functionality being refactored](#requirements-affected-by-functionality-being-refactored-1)
       2. [Existing test cases relating to refactored code](#existing-test-cases-relating-to-refactored-code-1)
@@ -21,7 +22,7 @@
       2. [Existing test cases relating to refactored code](#existing-test-cases-relating-to-refactored-code-2)
       3. [Test results](#test-results-2)
       4. [Patch/fix](#patchfix-2)
-      5. [UML Class Diagram](#uml-class-diagram)
+      5. [UML Class Diagram](#uml-class-diagram-1)
          1. [Before implementation:](#before-implementation)
          2. [After implementation:](#after-implementation)
 4. [Effort spent](#effort-spent)
@@ -104,9 +105,9 @@ The solution consists of a new class, `OpenShortScienceAction`, and some integra
 
 [PR is open and *accepted* towards JabRef](https://github.com/JabRef/jabref/pull/6018)
 
-Optional (point 4): the patch is clean.
+#### UML Class Diagram
 
-Optional (point 5): The PR has been accepted.
+![UML-shortScience](UML_ShortScience_after.png)
 
 </details>
 
@@ -291,7 +292,7 @@ All new tests pass. They test for behavior edge cases in for the emacs comand. S
 
 Optional (point 4): the patch is clean.
 
-Optional (point 5): passes automated checks 
+Optional (point 5): passes automated checks
 
 #### UML Class Diagram
 
@@ -332,21 +333,23 @@ What took time was setting up the project's IntelliJ configuration, including a 
 ### Felix
 For each team member, how much time was spent in
 
-1. plenary discussions/meetings;
+1. plenary discussions/meetings: 2h
 
 2. discussions within parts of the group;
+  * Of course there was some discussions between me and other members, these hours are baked into the other tasks
 
-3. reading documentation;
+3. reading documentation: 2,5h
 
 4. configuration and setup;
 
-5. analyzing code/output;
+5. analyzing code/output: 4h
 
-6. writing documentation;
+6. writing documentation: 16h
 
 7. writing code;
+  * Creating the GUI mockups involved some coding, but since the task was more heavy in the documentation department, I won't overlap time spent here.
 
-8. running code?
+8. running code: 1,5h
 
 For setting up tools and libraries (step 4), enumerate all dependencies
 you took care of and where you spent your time, if that time exceeds
@@ -397,7 +400,7 @@ you took care of and where you spent your time, if that time exceeds
 ### Tommy
 For each team member, how much time was spent in
 
-1. plenary discussions/meetings; 
+1. plenary discussions/meetings;
 
    * 2h
 
@@ -419,7 +422,7 @@ For each team member, how much time was spent in
 
 7. writing code;
 
-    * 8h 
+    * 8h
 
 8. running code?
 
@@ -446,7 +449,3 @@ I think my main take-away from this project is that open source projects don't h
 I learned the importance of documentation and examining what already exists in a project before writing your own code. This is critical in order to avoid unnecessary duplicate implementations that become huge sources of bugs.
 
 ### Meng-Jin
-
-Optional (point 6): How would you put your work in context with best software engineering practice?
-
-Optional (point 7): Is there something special you want to mention here?
