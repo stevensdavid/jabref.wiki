@@ -238,9 +238,9 @@ Summary in one or two sentences
 
 - 6017FR06 *Ctrl + A (move cursor to the beginning of the line)*: Pressing the key combination Ctrl + A should move the cursor to the beginning of the line when in a text-field.
 
-- 6017FR07 *Alt + < (move cursor to the beginning of the document )*: Pressing the key combination Alt + < should move the cursor to the beginning of the text-field.
+- 6017FR07 *Alt + < (move cursor to the beginning of the document)*: Pressing the key combination Alt + < should move the cursor to the beginning of the text-field.
 
-- 6017FR08 *Alt + Shift + < (move cursor to the end of the document )*: Pressing the key combination Alt + Shift + < should move the cursor to the end of the text-field.
+- 6017FR08 *Alt + Shift + < (move cursor to the end of the document)*: Pressing the key combination Alt + Shift + < should move the cursor to the end of the text-field.
 
 - 6017FR09 *Ctrl + P (move cursor up one line)*: Pressing the key combination Ctrl + P should move the cursor up one line when in a text-field.
 
