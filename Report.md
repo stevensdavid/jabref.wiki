@@ -105,6 +105,7 @@ The solution consists of a new class, `OpenShortScienceAction`, and some integra
 [PR is open and *accepted* towards JabRef](https://github.com/JabRef/jabref/pull/6018)
 
 #### UML Class Diagram
+This change does not contain a refactor, as it is exclusively new code. 
 
 ![UML-shortScience](UML_ShortScience_after.png)
 
