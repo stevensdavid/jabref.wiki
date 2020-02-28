@@ -1,36 +1,41 @@
 <h1>Report for assignment 4</h1>
 
-- [Project](#project)
-- [Onboarding experience](#onboarding-experience)
-- [Selected issue(s)](#selected-issues)
-  - [Integrate ShortScience #6015](#integrate-shortscience-6015)
-    - [Requirements affected by functionality being refactored](#requirements-affected-by-functionality-being-refactored)
-    - [Existing test cases relating to refactored code](#existing-test-cases-relating-to-refactored-code)
-    - [Test results](#test-results)
-    - [Patch/fix](#patchfix)
-  - [Integrate BibSonomy #5888](#integrate-bibsonomy-5888)
-    - [Requirements affected by functionality being refactored](#requirements-affected-by-functionality-being-refactored-1)
-    - [Existing test cases relating to refactored code](#existing-test-cases-relating-to-refactored-code-1)
-      - [Frontend](#frontend)
-      - [Backend](#backend)
-    - [Test results](#test-results-1)
-    - [Patch/fix](#patchfix-1)
-    - [Work plan](#work-plan)
-  - [Keyboard shortcuts for data entry/editing #6017](#keyboard-shortcuts-for-data-entryediting-6017)
-    - [Requirements affected by functionality being refactored](#requirements-affected-by-functionality-being-refactored-2)
-    - [Existing test cases relating to refactored code](#existing-test-cases-relating-to-refactored-code-2)
-    - [Test results](#test-results-2)
-    - [Patch/fix](#patchfix-2)
-    - [UML Class Diagram](#uml-class-diagram)
-      - [Before implementation:](#before-implementation)
-      - [After implementation:](#after-implementation)
-- [Effort spent](#effort-spent)
-  - [David](#david)
-  - [Felix](#felix)
-  - [Kristoffer](#kristoffer)
-  - [Meng-Jin](#meng-jin)
-  - [Tommy](#tommy)
-- [Overall experience](#overall-experience)
+1. [Project](#project)
+2. [Onboarding experience](#onboarding-experience)
+3. [Selected issue(s)](#selected-issues)
+   1. [Integrate ShortScience #6015](#integrate-shortscience-6015)
+      1. [Requirements affected by functionality being refactored](#requirements-affected-by-functionality-being-refactored)
+      2. [Existing test cases relating to refactored code](#existing-test-cases-relating-to-refactored-code)
+      3. [Test results](#test-results)
+      4. [Patch/fix](#patchfix)
+   2. [Integrate BibSonomy #5888](#integrate-bibsonomy-5888)
+      1. [Requirements affected by functionality being refactored](#requirements-affected-by-functionality-being-refactored-1)
+      2. [Existing test cases relating to refactored code](#existing-test-cases-relating-to-refactored-code-1)
+         1. [Frontend](#frontend)
+         2. [Backend](#backend)
+      3. [Test results](#test-results-1)
+      4. [Patch/fix](#patchfix-1)
+      5. [Work plan](#work-plan)
+   3. [Keyboard shortcuts for data entry/editing #6017](#keyboard-shortcuts-for-data-entryediting-6017)
+      1. [Requirements affected by functionality being refactored](#requirements-affected-by-functionality-being-refactored-2)
+      2. [Existing test cases relating to refactored code](#existing-test-cases-relating-to-refactored-code-2)
+      3. [Test results](#test-results-2)
+      4. [Patch/fix](#patchfix-2)
+      5. [UML Class Diagram](#uml-class-diagram)
+         1. [Before implementation:](#before-implementation)
+         2. [After implementation:](#after-implementation)
+4. [Effort spent](#effort-spent)
+   1. [David](#david)
+   2. [Felix](#felix)
+   3. [Kristoffer](#kristoffer)
+   4. [Meng-Jin](#meng-jin)
+   5. [Tommy](#tommy)
+5. [Overall experience](#overall-experience)
+   1. [Tommy](#tommy-1)
+   2. [Felix](#felix-1)
+   3. [Kristoffer](#kristoffer-1)
+   4. [David](#david-1)
+   5. [Meng-Jin](#meng-jin-1)
 
 ## Project
 
@@ -436,6 +441,9 @@ Personally I have to say that this assignment was quite fun and valuable as well
 This was the most enjoyable lab out of the ones in this course. I really liked actually contributing with something meaningful for a program that people actually use. The main takeaway will probably be how much time is actually spent reading documentation and wrapping your head around big code bases. And the fact that with enough time spent, it's actually possible to get a grip huge amounts of code.
 
 ### David
+I think my main take-away from this project is that open source projects don't have to be scary. Previously I have been a little bit intimidated of the sheer scope of open source software, and felt slightly inadequate. Through this lab and the conversations I've had with the maintainers of the project I've come to realize that everyone has the abilities to help with something in OSS, whether it be documentation or code, and that the people running the projects don't have to be draconian in their reviews. 
+
+I learned the importance of documentation and examining what already exists in a project before writing your own code. This is critical in order to avoid unnecessary duplicate implementations that become huge sources of bugs.
 
 ### Meng-Jin
 
