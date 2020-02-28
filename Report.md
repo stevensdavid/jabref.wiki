@@ -274,13 +274,8 @@ There are no existing test cases relating to refactored code since this is new f
 [After on Windows](https://gist.github.com/krisgun/169c80a6cf2e3dd221a8d9e2f6975a61)  
 [After on Mac](https://gist.github.com/Zodbigt/819fe44f3fea576fed3429d7a11625a8)
 
-<<<<<<< HEAD
-
-<details>
-<summary>12 new tests have been added</summary>
-=======
 12 new tests have been added
->>>>>>> ae83409892e6825ec55e6cd0716304a0de2ab49c
+
 All new tests pass. They test for behavior edge cases in for the emacs comand. Such as right resulting text string and the position of the caret.
 
 [New tests](https://github.com/stevensdavid/jabref/blob/0f5c9016677353f733b39fa8ad9dc73a538decee/src/test/java/org/jabref/logic/util/strings/EmacsStringManipulatorTest.java)
