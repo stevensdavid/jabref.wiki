@@ -109,7 +109,9 @@ The solution consists of a new class, `OpenShortScienceAction`, and some integra
 
 ![UML-shortScience](UML_ShortScience_after.png)
 
-</details>
+`SimpleCommand` is a preexisting class that forms the base class of all Action classes in the project, which are interactable GUI elements. The `SearchShortScienceAction` is a new such Action which, when executed, opens the user's web browser to the search page of ShortScience. In order to generate the URL that is open, it depends on the `ExternalLinkCreator` class which is part of the `logic` package and tested by `ExternalLinkCreatorTest`.
+
+In addition to the changes in the UML diagram, the new action was added to the enumerated list of existing actions `StandardActions` and to the list of items in the context menu `RightClickMenu`. 
 
 ### Integrate BibSonomy [#5888](https://github.com/JabRef/jabref/issues/5888)
 Title: Integrate BibSonomy #5888
