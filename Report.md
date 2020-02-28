@@ -301,6 +301,18 @@ Optional (point 5): passes automated checks
 
 This represents the GUI preference settings. That hasn't yet gotten the connections to regulate the key bindings.
 
+EnrtyEditor GUI class that allows editing of a bib entry.
+
+KeyBindning is a enum class for the diffrent key bindings. 
+
+EnrtyEditorTabView is a class that defines the view of a tab of the Entry editor view.
+
+EntryEditorTabViewModel is a class that provides the data for the Entry editor tab.
+
+JabRefGUI is the main GUI view/windows for the JabRef program.
+
+JabPrefPrefrences holds all the preference settings data.
+
 ##### After implementation:  
 ![after_implementation](UML_Emacs_after.png)
 The changes in the class structure are that three new classes have been added. StringChangeNextWord which is a class manipulating words in Strings. A test class for said class, and the class EmacsKeyBindings which contains the logic for the keybindings.
