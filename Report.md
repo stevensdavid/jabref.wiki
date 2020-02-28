@@ -1,42 +1,42 @@
 <h1>Report for assignment 4</h1>
 
-1. [Project](#project)
-2. [Onboarding experience](#onboarding-experience)
-3. [Selected issue(s)](#selected-issues)
-   1. [Integrate ShortScience #6015](#integrate-shortscience-6015)
-      1. [Requirements affected by functionality being refactored](#requirements-affected-by-functionality-being-refactored)
-      2. [Existing test cases relating to refactored code](#existing-test-cases-relating-to-refactored-code)
-      3. [Test results](#test-results)
-      4. [Patch/fix](#patchfix)
-      5. [UML Class Diagram](#uml-class-diagram)
-   2. [Integrate BibSonomy #5888](#integrate-bibsonomy-5888)
-      1. [Requirements affected by functionality being refactored](#requirements-affected-by-functionality-being-refactored-1)
-      2. [Existing test cases relating to refactored code](#existing-test-cases-relating-to-refactored-code-1)
-         1. [Frontend](#frontend)
-         2. [Backend](#backend)
-      3. [Test results](#test-results-1)
-      4. [Patch/fix](#patchfix-1)
-      5. [Work plan](#work-plan)
-   3. [Keyboard shortcuts for data entry/editing #6017](#keyboard-shortcuts-for-data-entryediting-6017)
-      1. [Requirements affected by functionality being refactored](#requirements-affected-by-functionality-being-refactored-2)
-      2. [Existing test cases relating to refactored code](#existing-test-cases-relating-to-refactored-code-2)
-      3. [Test results](#test-results-2)
-      4. [Patch/fix](#patchfix-2)
-      5. [UML Class Diagram](#uml-class-diagram-1)
-         1. [Before implementation:](#before-implementation)
-         2. [After implementation:](#after-implementation)
-4. [Effort spent](#effort-spent)
-   1. [David](#david)
-   2. [Felix](#felix)
-   3. [Kristoffer](#kristoffer)
-   4. [Meng-Jin](#meng-jin)
-   5. [Tommy](#tommy)
-5. [Overall experience](#overall-experience)
-   1. [Tommy](#tommy-1)
-   2. [Felix](#felix-1)
-   3. [Kristoffer](#kristoffer-1)
-   4. [David](#david-1)
-   5. [Meng-Jin](#meng-jin-1)
+- [Project](#project)
+- [Onboarding experience](#onboarding-experience)
+- [Selected issue(s)](#selected-issues)
+  - [Integrate ShortScience #6015](#integrate-shortscience-6015)
+    - [Requirements affected by functionality being refactored](#requirements-affected-by-functionality-being-refactored)
+    - [Existing test cases relating to refactored code](#existing-test-cases-relating-to-refactored-code)
+    - [Test results](#test-results)
+    - [Patch/fix](#patchfix)
+    - [UML Class Diagram](#uml-class-diagram)
+  - [Integrate BibSonomy #5888](#integrate-bibsonomy-5888)
+    - [Requirements affected by functionality being refactored](#requirements-affected-by-functionality-being-refactored-1)
+    - [Existing test cases relating to refactored code](#existing-test-cases-relating-to-refactored-code-1)
+      - [Frontend](#frontend)
+      - [Backend](#backend)
+    - [Test results](#test-results-1)
+    - [Patch/fix](#patchfix-1)
+    - [Work plan](#work-plan)
+  - [Keyboard shortcuts for data entry/editing #6017](#keyboard-shortcuts-for-data-entryediting-6017)
+    - [Requirements affected by functionality being refactored](#requirements-affected-by-functionality-being-refactored-2)
+    - [Existing test cases relating to refactored code](#existing-test-cases-relating-to-refactored-code-2)
+    - [Test results](#test-results-2)
+    - [Patch/fix](#patchfix-2)
+    - [UML Class Diagram](#uml-class-diagram-1)
+      - [Before implementation:](#before-implementation)
+      - [After implementation:](#after-implementation)
+- [Effort spent](#effort-spent)
+  - [David](#david)
+  - [Felix](#felix)
+  - [Kristoffer](#kristoffer)
+  - [Meng-Jin](#meng-jin)
+  - [Tommy](#tommy)
+- [Overall experience](#overall-experience)
+  - [Tommy](#tommy-1)
+  - [Felix](#felix-1)
+  - [Kristoffer](#kristoffer-1)
+  - [David](#david-1)
+  - [Meng-Jin](#meng-jin-1)
 
 ## Project
 
@@ -301,9 +301,15 @@ Optional (point 5): passes automated checks
 ##### Before implementation:  
 ![before_implementation](UML_Emacs_before.png)
 
+This represents the GUI preference settings. That hasn't yet gotten the connections to regulate the key bindings.
+
 ##### After implementation:  
 ![after_implementation](UML_Emacs_after.png)
+The changes in the class structure are that three new classes have been added. StringChangeNextWord which is a class manipulating words in Strings. A test class for said class, and the class EmacsKeyBindings which contains the logic for the keybindings.
 
+There is now a dependency between EmacsKeyBindings and JabRefPreferences in order to know whether or not to enable the key bindings. As well as one between StringChangeNextWord since it contains all the logic for manipulating Strings in the way that the key bindings require.
+
+JabRefGUI creates a dependency to EmacsKeyBindings since JabRefGUI contains the event listener required to capture key press events which can then be passed on to EmacsKeybindings. 
 
 ## Effort spent
 
