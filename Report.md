@@ -303,6 +303,10 @@ Optional (point 5): passes automated checks
 ![after_implementation](UML_Emacs_after.png)
 The changes in the class structure are that three new classes have been added. StringChangeNextWord which is a class manipulating words in Strings. A test class for said class, and the class EmacsKeyBindings which contains the logic for the keybindings.
 
+There is now a dependency between EmacsKeyBindings and JabRefPreferences in order to know whether or not to enable the key bindings. As well as one between StringChangeNextWord since it contains all the logic for manipulating Strings in the way that the key bindings require.
+
+JabRefGUI creates a dependency to EmacsKeyBindings since JabRefGUI contains the event listener required to capture key press events which can then be passed on to EmacsKeybindings. 
+
 ## Effort spent
 
 ### David
