@@ -392,19 +392,29 @@ you took care of and where you spent your time, if that time exceeds
 ### Tommy
 For each team member, how much time was spent in
 
-1. plenary discussions/meetings;
+1. plenary discussions/meetings; 
+
+   * 2h
 
 2. discussions within parts of the group;
 
 3. reading documentation;
 
+   * 2h
+
 4. configuration and setup;
 
 5. analyzing code/output;
 
+     * 9h
+
 6. writing documentation;
 
+    * 5h
+
 7. writing code;
+
+    * 8h 
 
 8. running code?
 
@@ -419,6 +429,8 @@ What are your main take-aways from this project? What did you learn?
 I think it was realy fun and a learning experince. Maybe our team was lucky in picking a good projekt where the owner were super friendly. I have learned among other thing that it is easy to underestimate how much work a feature might need. Also how important a good structure and documentation is for jumping in to bigger projects.
 
 Personally I have to say that this assignment was quite fun and valuable as well. Since coding took a backseat in my work, and I instead focused on the more documentation heavy side of the SE process, I do feel that I have learnt a lot about a subject which might be at the forefront of every aspiring developers mind. One of the key lessons I will take away from this is that the time required to actually take ideas that are so clear in your mind, and actually put them to paper (or some other form of deliverable), shouldn't be underestimated.
+
+This was the most enjoyable lab out of the ones in this course. I really liked actually contributing with something meaningful for a program that people actually use. The main takeaway will probably be how much time is actually spent reading documentation and wrapping your head around big code bases. And the fact that with enough time spent, it's actually possible to get a grip huge amounts of code.
 
 Optional (point 6): How would you put your work in context with best software engineering practice?
 
