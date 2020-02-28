@@ -9,6 +9,9 @@ The purpose of the system is to be a bibliography reference manager, using BibTe
 The system architecture consists of 5 main packages. Namely: `cli`, `gui`, `logic`, `model`, and `preferences`. Following will be descriptions of each package and how they depend on each-other. As explained in the [official high-level documentation](https://devdocs.jabref.org/high-level-documentation), the `model` is the core of the architecture, where the rest of the packages are dependent on it (except preferences). 
 
 ![](architecture.png)
+The text on the nodes are the package names. Arrows mean permitted dependencies. "Everywhere" means any class in any package.
+
+The diagram illustrates that the project follows a hierarchical structure.  For instance, an arrow between the `gui` and `logic` package means that the `gui` is allowed to import and depend on classes within the `logic` package. The arrows are directional, meaning that that same arrow does not imply that `logic` may depend on `gui` classes. Any imports "upwards" in the hierarchy are forbidden and a sign that the code should be refactored. The global classes (classes in the `org.jabref` package, such as `org.jabref.Globals`) can import anything but only be used in the interface packages. 
 
 ### model
 
