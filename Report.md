@@ -371,21 +371,21 @@ you took care of and where you spent your time, if that time exceeds
 ### Meng-Jin
 For each team member, how much time was spent in
 
-1. plenary discussions/meetings;
+1. plenary discussions/meetings: 3 hours
 
-2. discussions within parts of the group;
+2. discussions within parts of the group: 1 hours
 
-3. reading documentation;
+3. reading documentation: 4 hours
 
-4. configuration and setup;
+4. configuration and setup: 1 hours
 
-5. analyzing code/output;
+5. analyzing code/output: 5 hours
 
-6. writing documentation;
+6. writing documentation: 1 hours
 
-7. writing code;
+7. writing code: 9 hours
 
-8. running code?
+8. running code: 3 hours
 
 For setting up tools and libraries (step 4), enumerate all dependencies
 you took care of and where you spent your time, if that time exceeds
