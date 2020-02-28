@@ -438,6 +438,7 @@ This was the most enjoyable lab out of the ones in this course. I really liked a
 ### David
 
 ### Meng-Jin
+This is my first time to look into the actual issues in the open source project, which stimulate me to research for the libraries, functions, documentations that I have not digged into before. Besides, by doing this project, I learned that the practical issues are totally different from theoretical ones. To improve my software engineering skills, it is necessary to participate in open source development to gain more experiences of handling real-world problems. I really learned a lot in this project!
 
 Optional (point 6): How would you put your work in context with best software engineering practice?
 
