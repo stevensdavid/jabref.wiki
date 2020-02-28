@@ -1,42 +1,42 @@
 <h1>Report for assignment 4</h1>
 
-- [Project](#project)
-- [Onboarding experience](#onboarding-experience)
-- [Selected issue(s)](#selected-issues)
-  - [Integrate ShortScience #6015](#integrate-shortscience-6015)
-    - [Requirements affected by functionality being refactored](#requirements-affected-by-functionality-being-refactored)
-    - [Existing test cases relating to refactored code](#existing-test-cases-relating-to-refactored-code)
-    - [Test results](#test-results)
-    - [Patch/fix](#patchfix)
-    - [UML Class Diagram](#uml-class-diagram)
-  - [Integrate BibSonomy #5888](#integrate-bibsonomy-5888)
-    - [Requirements affected by functionality being refactored](#requirements-affected-by-functionality-being-refactored-1)
-    - [Existing test cases relating to refactored code](#existing-test-cases-relating-to-refactored-code-1)
-      - [Frontend](#frontend)
-      - [Backend](#backend)
-    - [Test results](#test-results-1)
-    - [Patch/fix](#patchfix-1)
-    - [Work plan](#work-plan)
-  - [Keyboard shortcuts for data entry/editing #6017](#keyboard-shortcuts-for-data-entryediting-6017)
-    - [Requirements affected by functionality being refactored](#requirements-affected-by-functionality-being-refactored-2)
-    - [Existing test cases relating to refactored code](#existing-test-cases-relating-to-refactored-code-2)
-    - [Test results](#test-results-2)
-    - [Patch/fix](#patchfix-2)
-    - [UML Class Diagram](#uml-class-diagram-1)
-      - [Before implementation:](#before-implementation)
-      - [After implementation:](#after-implementation)
-- [Effort spent](#effort-spent)
-  - [David](#david)
-  - [Felix](#felix)
-  - [Kristoffer](#kristoffer)
-  - [Meng-Jin](#meng-jin)
-  - [Tommy](#tommy)
-- [Overall experience](#overall-experience)
-  - [Tommy](#tommy-1)
-  - [Felix](#felix-1)
-  - [Kristoffer](#kristoffer-1)
-  - [David](#david-1)
-  - [Meng-Jin](#meng-jin-1)
+1. [Project](#project)
+2. [Onboarding experience](#onboarding-experience)
+3. [Selected issue(s)](#selected-issues)
+   1. [Integrate ShortScience #6015](#integrate-shortscience-6015)
+      1. [Requirements affected by functionality being refactored](#requirements-affected-by-functionality-being-refactored)
+      2. [Existing test cases relating to refactored code](#existing-test-cases-relating-to-refactored-code)
+      3. [Test results](#test-results)
+      4. [Patch/fix](#patchfix)
+      5. [UML Class Diagram](#uml-class-diagram)
+   2. [Integrate BibSonomy #5888](#integrate-bibsonomy-5888)
+      1. [Requirements affected by functionality being refactored](#requirements-affected-by-functionality-being-refactored-1)
+      2. [Existing test cases relating to refactored code](#existing-test-cases-relating-to-refactored-code-1)
+         1. [Frontend](#frontend)
+         2. [Backend](#backend)
+      3. [Test results](#test-results-1)
+      4. [Patch/fix](#patchfix-1)
+      5. [Work plan](#work-plan)
+   3. [Keyboard shortcuts for data entry/editing #6017](#keyboard-shortcuts-for-data-entryediting-6017)
+      1. [Requirements affected by functionality being refactored](#requirements-affected-by-functionality-being-refactored-2)
+      2. [Existing test cases relating to refactored code](#existing-test-cases-relating-to-refactored-code-2)
+      3. [Test results](#test-results-2)
+      4. [Patch/fix](#patchfix-2)
+      5. [UML Class Diagram](#uml-class-diagram-1)
+         1. [Before implementation:](#before-implementation)
+         2. [After implementation:](#after-implementation)
+4. [Effort spent](#effort-spent)
+   1. [David](#david)
+   2. [Felix](#felix)
+   3. [Kristoffer](#kristoffer)
+   4. [Meng-Jin](#meng-jin)
+   5. [Tommy](#tommy)
+5. [Overall experience](#overall-experience)
+   1. [Tommy](#tommy-1)
+   2. [Felix](#felix-1)
+   3. [Kristoffer](#kristoffer-1)
+   4. [David](#david-1)
+   5. [Meng-Jin](#meng-jin-1)
 
 ## Project
 
@@ -99,17 +99,19 @@ New tests pass, and the unrelated failing test on MacOS still fails.
 #### Patch/fix
 The solution consists of a new class, `OpenShortScienceAction`, and some integration in various methods.
 ![UML Diagram](uml_shortscience.png)
-`git diff 16409e3226d3fcae3dc820518794418286371740 issue/3`
 
 [Diff is easiest viewed on GitHub](https://github.com/JabRef/jabref/compare/replace_deprecated...stevensdavid:issue/3)
 
 [PR is open and *accepted* towards JabRef](https://github.com/JabRef/jabref/pull/6018)
 
 #### UML Class Diagram
+This change does not contain a refactor, as it is exclusively new code. 
 
 ![UML-shortScience](UML_ShortScience_after.png)
 
-</details>
+`SimpleCommand` is a preexisting class that forms the base class of all Action classes in the project, which are interactable GUI elements. The `SearchShortScienceAction` is a new such Action which, when executed, opens the user's web browser to the search page of ShortScience. In order to generate the URL that is open, it depends on the `ExternalLinkCreator` class which is part of the `logic` package and tested by `ExternalLinkCreatorTest`.
+
+In addition to the changes in the UML diagram, the new action was added to the enum of existing actions `StandardActions` and to the list of items in the context menu returned by `gui.maintable.RightClickMenu.create`. 
 
 ### Integrate BibSonomy [#5888](https://github.com/JabRef/jabref/issues/5888)
 Title: Integrate BibSonomy #5888
