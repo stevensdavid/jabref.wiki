@@ -373,7 +373,7 @@ For each team member, how much time was spent in
 
 2. discussions within parts of the group: 1 hours
 
-3. reading documentation: 4 hours
+3. reading documentation: 5 hours
 
 4. configuration and setup: 1 hours
 
@@ -381,7 +381,7 @@ For each team member, how much time was spent in
 
 6. writing documentation: 1 hours
 
-7. writing code: 9 hours
+7. writing code: 8 hours
 
 8. running code: 3 hours
 
