@@ -8,6 +8,7 @@
     - [Existing test cases relating to refactored code](#existing-test-cases-relating-to-refactored-code)
     - [Test results](#test-results)
     - [Patch/fix](#patchfix)
+    - [UML Class Diagram](#uml-class-diagram)
   - [Integrate BibSonomy #5888](#integrate-bibsonomy-5888)
     - [Requirements affected by functionality being refactored](#requirements-affected-by-functionality-being-refactored-1)
     - [Existing test cases relating to refactored code](#existing-test-cases-relating-to-refactored-code-1)
@@ -21,7 +22,7 @@
     - [Existing test cases relating to refactored code](#existing-test-cases-relating-to-refactored-code-2)
     - [Test results](#test-results-2)
     - [Patch/fix](#patchfix-2)
-    - [UML Class Diagram](#uml-class-diagram)
+    - [UML Class Diagram](#uml-class-diagram-1)
       - [Before implementation:](#before-implementation)
       - [After implementation:](#after-implementation)
 - [Effort spent](#effort-spent)
@@ -31,6 +32,11 @@
   - [Meng-Jin](#meng-jin)
   - [Tommy](#tommy)
 - [Overall experience](#overall-experience)
+  - [Tommy](#tommy-1)
+  - [Felix](#felix-1)
+  - [Kristoffer](#kristoffer-1)
+  - [David](#david-1)
+  - [Meng-Jin](#meng-jin-1)
 
 ## Project
 
@@ -99,9 +105,9 @@ The solution consists of a new class, `OpenShortScienceAction`, and some integra
 
 [PR is open and *accepted* towards JabRef](https://github.com/JabRef/jabref/pull/6018)
 
-Optional (point 4): the patch is clean.
+#### UML Class Diagram
 
-Optional (point 5): The PR has been accepted.
+![UML-shortScience](UML_ShortScience_after.png)
 
 </details>
 
@@ -438,7 +444,3 @@ This was the most enjoyable lab out of the ones in this course. I really liked a
 ### David
 
 ### Meng-Jin
-
-Optional (point 6): How would you put your work in context with best software engineering practice?
-
-Optional (point 7): Is there something special you want to mention here?
