@@ -8,6 +8,8 @@ The purpose of the system is to be a bibliography reference manager, using BibTe
 
 The system architecture consists of 5 main packages. Namely: `cli`, `gui`, `logic`, `model`, and `preferences`. Following will be descriptions of each package and how they depend on each-other. As explained in the [official high-level documentation](https://devdocs.jabref.org/high-level-documentation), the `model` is the core of the architecture, where the rest of the packages are dependent on it (except preferences). 
 
+![](architecture.png)
+
 ### model
 
 As the core of the architecture, the primary purpose of `model` is to be the package containing all the main data structures that is needed for the program to function. Looking at the sub-packages the most important ones are probably `database` and `entry`. The former containing classes such as `BibDatabase` which is the representation of a .bib file, and the latter containing classes representing each database entry and its fields. 
