@@ -256,7 +256,7 @@ Summary in one or two sentences
 
 - 6017FR15 *Alt + D (remove word to the right of the cursor)*: Pressing the key combination Alt + D should remove the word to the right of the cursor's current position in a text-field. If the cursor is in a word, the characters to the right of the cursor in the aformetioned word should be removed.
 
-- 6017FR16 *Alt + DELETE (remove word to the left of the cursor)*: Pressing the key combination Alt + D should remove the word to the left of the cursor's current position in a text-field. If the cursor is in a word, the characters to the left of the cursor in the aformetioned word should be removed.
+- 6017FR16 *Alt + DELETE (remove word to the left of the cursor)*: Pressing the key combination Alt + DELETE should remove the word to the left of the cursor's current position in a text-field. If the cursor is in a word, the characters to the left of the cursor in the aformetioned word should be removed.
 
 Optional (point 3): trace tests to requirements.
 - 6017FR11 is tested through `lowercaseEditsTheNextWord`.
