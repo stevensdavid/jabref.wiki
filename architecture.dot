@@ -1,0 +1,21 @@
+digraph {
+    overlap = scale;
+
+    everywhere[shape=plaintext]
+
+    gui -> logic;
+    logic -> model;
+    gui -> model;
+    gui -> preferences;
+    gui -> cli;
+    gui -> "global classes";
+
+    logic -> model
+
+    cli -> model
+    cli -> logic
+    cli -> "global classes"
+    cli -> preferences
+
+    "global classes"->{everywhere}
+}
