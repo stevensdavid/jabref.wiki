@@ -377,13 +377,13 @@ For each team member, how much time was spent in
 
 4. configuration and setup: 1 hours
 
-5. analyzing code/output: 5 hours
+5. analyzing code/output: 6 hours
 
 6. writing documentation: 1 hours
 
 7. writing code: 8 hours
 
-8. running code: 3 hours
+8. running code: 1 hours
 
 For setting up tools and libraries (step 4), enumerate all dependencies
 you took care of and where you spent your time, if that time exceeds
