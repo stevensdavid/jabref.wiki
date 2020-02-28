@@ -300,27 +300,29 @@ Optional (point 5): passes automated checks
 ## Effort spent
 
 ### David
-For each team member, how much time was spent in
+> For each team member, how much time was spent in
 
-1. plenary discussions/meetings;
+1. plenary discussions/meetings: 2 hours
 
-2. discussions within parts of the group;
+2. discussions within parts of the group: 2.5 hours
 
-3. reading documentation;
+3. reading documentation: 5 hours
 
-4. configuration and setup;
+4. configuration and setup: 0.5 hours
 
-5. analyzing code/output;
+5. analyzing code/output: 3 hours
 
-6. writing documentation;
+6. writing documentation: 6.5 hours
 
-7. writing code;
+7. writing code: 10 hours
 
-8. running code?
+8. running code: essentially 0 hours
 
-For setting up tools and libraries (step 4), enumerate all dependencies
-you took care of and where you spent your time, if that time exceeds
-30 minutes.
+> For setting up tools and libraries (step 4), enumerate all dependencies
+> you took care of and where you spent your time, if that time exceeds
+> 30 minutes.
+
+What took time was setting up the project's IntelliJ configuration, including a Java 13 SDK. This was relatively painless, but had to be done on two computers using different operating systems.
 
 ### Felix
 For each team member, how much time was spent in
@@ -348,25 +350,21 @@ you took care of and where you spent your time, if that time exceeds
 ### Kristoffer
 For each team member, how much time was spent in
 
-1. plenary discussions/meetings;
+1. plenary discussions/meetings: 2 hrs
 
-2. discussions within parts of the group;
+2. discussions within parts of the group: 1 hrs
 
-3. reading documentation;
+3. reading documentation: 8 hrs
 
-4. configuration and setup;
+4. configuration and setup: IntelliJ 1.5 hrs
 
-5. analyzing code/output;
+5. analyzing code/output: 0.5 hrs
 
-6. writing documentation;
+6. writing documentation: 10 hrs
 
-7. writing code;
+7. writing code: 5 hrs
 
-8. running code?
-
-For setting up tools and libraries (step 4), enumerate all dependencies
-you took care of and where you spent your time, if that time exceeds
-30 minutes.
+8. running code: insignificant
 
 ### Meng-Jin
 For each team member, how much time was spent in
