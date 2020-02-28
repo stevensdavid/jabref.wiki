@@ -31,6 +31,11 @@
   - [Meng-Jin](#meng-jin)
   - [Tommy](#tommy)
 - [Overall experience](#overall-experience)
+  - [Tommy](#tommy-1)
+  - [Felix](#felix-1)
+  - [Kristoffer](#kristoffer-1)
+  - [David](#david-1)
+  - [Meng-Jin](#meng-jin-1)
 
 ## Project
 
@@ -292,6 +297,8 @@ Optional (point 5): passes automated checks
 
 ##### Before implementation:  
 ![before_implementation](UML_Emacs_before.png)
+
+This represents the GUI preference settings. That hasn't yet gotten the connections to regulate the key bindings.
 
 ##### After implementation:  
 ![after_implementation](UML_Emacs_after.png)
