@@ -449,3 +449,5 @@ I think my main take-away from this project is that open source projects don't h
 I learned the importance of documentation and examining what already exists in a project before writing your own code. This is critical in order to avoid unnecessary duplicate implementations that become huge sources of bugs.
 
 ### Meng-Jin
+
+This is my first time to look into the actual issues in the open source project, which stimulate me to research for the libraries, functions, documentations that I have not digged into before. Besides, by doing this project, I learned that the practical issues are totally different from theoretical ones. To improve my software engineering skills, it is necessary to participate in open source development to gain more experiences of handling real-world problems. I really learned a lot in this project!
