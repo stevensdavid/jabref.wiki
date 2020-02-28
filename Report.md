@@ -274,6 +274,8 @@ There are no existing test cases relating to refactored code since this is new f
 [Before on Windows](https://gist.github.com/stevensdavid/cbe7a6508a440166d5c973e816d52e89)  
 [Before on Mac](https://gist.github.com/stevensdavid/380866e8271494da92b8066ec876457d)
 
+[After on Mac](https://gist.github.com/Zodbigt/819fe44f3fea576fed3429d7a11625a8)
+
 <details>
 <summary>12 new tests have been added</summary>
 All new tests pass. They test for behavior edge cases in for the emacs comand. Such as right resulting text string and the position of the caret.
