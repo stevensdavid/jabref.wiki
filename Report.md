@@ -685,13 +685,13 @@ index 3d9b20c3b..62b9df0ac 100644
 --- a/src/main/java/org/jabref/JabRefGUI.java
 +++ b/src/main/java/org/jabref/JabRefGUI.java
 @@ -8,6 +8,7 @@ import java.util.stream.Collectors;
- 
+
  import javafx.application.Platform;
  import javafx.scene.Scene;
 +import javafx.scene.input.KeyEvent;
  import javafx.stage.Screen;
  import javafx.stage.Stage;
- 
+
 @@ -19,6 +20,7 @@ import org.jabref.gui.help.VersionWorker;
  import org.jabref.gui.icon.IconTheme;
  import org.jabref.gui.importer.ParserResultWarningDialog;
@@ -702,7 +702,7 @@ index 3d9b20c3b..62b9df0ac 100644
  import org.jabref.logic.importer.OpenDatabase;
 @@ -87,6 +89,12 @@ public class JabRefGUI {
          root.getChildren().add(JabRefGUI.mainFrame);
- 
+
          Scene scene = new Scene(root, 800, 800);
 +
 +        //Handle Emacs key bindings
@@ -828,7 +828,7 @@ index 7c4f66a19..7985d2296 100644
 +++ b/src/main/java/org/jabref/gui/keyboard/KeyBinding.java
 @@ -3,6 +3,21 @@ package org.jabref.gui.keyboard;
  import org.jabref.logic.l10n.Localization;
- 
+
  public enum KeyBinding {
 +    EMACS_DELETE("Emacs delete", Localization.lang("Delete text"), "ctrl+D", KeyBindingCategory.EDIT),
 +    EMACS_BACKWARD("Emacs move caret left", Localization.lang("Move caret left"), "ctrl+B", KeyBindingCategory.EDIT),
@@ -845,7 +845,7 @@ index 7c4f66a19..7985d2296 100644
 +    EMACS_KILLLINE("Emacs remove line", Localization.lang("Remove words after the cursor"), "ctrl+K", KeyBindingCategory.EDIT),
 +    EMACS_KILLWORD("Emacs remove the next word", Localization.lang("Remove the next word in the line"), "alt+D", KeyBindingCategory.EDIT),
 +    EMACS_BACKWARDKILLWORD("Emacs remove the previous word", Localization.lang("Remove the previous word in the line"), "alt+DELETE", KeyBindingCategory.EDIT),
- 
+
      ABBREVIATE("Abbreviate", Localization.lang("Abbreviate journal names"), "ctrl+alt+A", KeyBindingCategory.TOOLS),
      AUTOGENERATE_BIBTEX_KEYS("Autogenerate BibTeX keys", Localization.lang("Autogenerate BibTeX keys"), "ctrl+G", KeyBindingCategory.QUALITY),
 diff --git a/src/main/java/org/jabref/gui/preferences/EntryEditorTab.fxml b/src/main/java/org/jabref/gui/preferences/EntryEditorTab.fxml
@@ -922,9 +922,9 @@ index 6eaa08a10..948de1cbb 100644
 +    private final BooleanProperty enableEmacsRebindCFProperty = new SimpleBooleanProperty();
 +    private final BooleanProperty enableEmacsRebindCNProperty = new SimpleBooleanProperty();
 +    private final BooleanProperty enableEmacsRebindAUProperty = new SimpleBooleanProperty();
- 
+
      private AutoCompletePreferences autoCompletePreferences;
- 
+
 @@ -52,6 +57,11 @@ public class EntryEditorTabViewModel implements PreferenceTabViewModel {
          acceptRecommendationsProperty.setValue(preferences.getBoolean(JabRefPreferences.ACCEPT_RECOMMENDATIONS));
          enableLatexCitationsTabProperty.setValue(preferences.getBoolean(JabRefPreferences.SHOW_LATEX_CITATIONS));
@@ -936,7 +936,7 @@ index 6eaa08a10..948de1cbb 100644
 +        enableEmacsRebindAUProperty.setValue(preferences.getBoolean(JabRefPreferences.EDITOR_EMACS_KEYBINDINGS_REBIND_AU));
          enableAutoCompleteProperty.setValue(autoCompletePreferences.shouldAutoComplete());
          autoCompleteFieldsProperty.setValue(autoCompletePreferences.getCompleteNamesAsString());
- 
+
 @@ -84,6 +94,11 @@ public class EntryEditorTabViewModel implements PreferenceTabViewModel {
          preferences.putBoolean(JabRefPreferences.ACCEPT_RECOMMENDATIONS, acceptRecommendationsProperty.getValue());
          preferences.putBoolean(JabRefPreferences.SHOW_LATEX_CITATIONS, enableLatexCitationsTabProperty.getValue());
@@ -946,12 +946,12 @@ index 6eaa08a10..948de1cbb 100644
 +        preferences.putBoolean(JabRefPreferences.EDITOR_EMACS_KEYBINDINGS_REBIND_CF, enableEmacsRebindCFProperty.getValue());
 +        preferences.putBoolean(JabRefPreferences.EDITOR_EMACS_KEYBINDINGS_REBIND_CN, enableEmacsRebindCNProperty.getValue());
 +        preferences.putBoolean(JabRefPreferences.EDITOR_EMACS_KEYBINDINGS_REBIND_AU, enableEmacsRebindAUProperty.getValue());
- 
+
          autoCompletePreferences.setShouldAutoComplete(enableAutoCompleteProperty.getValue());
          autoCompletePreferences.setCompleteNames(autoCompleteFieldsProperty.getValue());
 @@ -148,4 +163,15 @@ public class EntryEditorTabViewModel implements PreferenceTabViewModel {
      public BooleanProperty firstNameModeFullProperty() { return firstNameModeFullProperty; }
- 
+
      public BooleanProperty firstNameModeBothProperty() { return firstNameModeBothProperty; }
 +
 +    public BooleanProperty enableEmacsKeyBindingsProperty() { return enableEmacsKeyBindingsProperty; }
@@ -1178,7 +1178,7 @@ index 080376979..a0e413a9b 100644
 +    public static final String EDITOR_EMACS_KEYBINDINGS_REBIND_CN = "editorEMACSkeyBindingsRebindCN";
 +    public static final String EDITOR_EMACS_KEYBINDINGS_REBIND_AU = "editorEMACSkeyBindingsRebindAU";
      public static final String GROUPS_DEFAULT_FIELD = "groupsDefaultField";
- 
+
      public static final String KEYWORD_SEPARATOR = "groupKeywordSeparator";
 @@ -567,6 +569,8 @@ public class JabRefPreferences implements PreferencesService {
          defaults.put(EDITOR_EMACS_KEYBINDINGS, Boolean.FALSE);
@@ -1194,9 +1194,9 @@ index 5e1bd848d..70253228a 100644
 --- a/src/main/resources/l10n/JabRef_en.properties
 +++ b/src/main/resources/l10n/JabRef_en.properties
 @@ -673,6 +673,14 @@ Quit\ JabRef=Quit JabRef
- 
+
  Read\ only=Read only
- 
+
 +Rebind\ C-a,\ too=Rebind C-a, too
 +
 +Rebind\ C-f,\ too=Rebind C-f, too
@@ -1206,16 +1206,16 @@ index 5e1bd848d..70253228a 100644
 +Rebind\ A-u,\ too=Rebind A-u, too
 +
  Redo=Redo
- 
+
  Refine\ supergroup\:\ When\ selected,\ view\ entries\ contained\ in\ both\ this\ group\ and\ its\ supergroup=Refine supergroup: When selected, view entries contained in both this group and its supergroup
 @@ -903,6 +911,8 @@ Upgrade\ external\ PDF/PS\ links\ to\ use\ the\ '%0'\ field.=Upgrade external PD
  usage=usage
  Use\ autocompletion=Use autocompletion
- 
+
 +Use\ Emacs\ key\ bindings= Use Emacs key bindings
 +
  Use\ regular\ expression\ search=Use regular expression search
- 
+
  Username=Username
 @@ -2115,3 +2125,19 @@ Optional=Optional
  Required=Required
@@ -1383,7 +1383,7 @@ What are your main take-aways from this project? What did you learn?
 
 I think it was realy fun and a learning experince. Maybe our team was lucky in picking a good projekt where the owner were super friendly. I have learned among other thing that it is easy to underestimate how much work a feature might need. Also how important a good structure and documentation is for jumping in to bigger projects.
 
-Personally I have to say that this assignment was quite fun and valuable as well. Since coding took a backseat in my work, and I instead focused on the more documentation heavy side of the SE process, I do feel that I have learnt a lot. One of the key lessons I will take away from this is that the time required to actually take ideas that are so clear in your mind, and actually put them to paper (or some other form of deliverable), shouldn't be underestimated. 
+Personally I have to say that this assignment was quite fun and valuable as well. Since coding took a backseat in my work, and I instead focused on the more documentation heavy side of the SE process, I do feel that I have learnt a lot about a subject which might be at the forefront of every aspiring developers mind. One of the key lessons I will take away from this is that the time required to actually take ideas that are so clear in your mind, and actually put them to paper (or some other form of deliverable), shouldn't be underestimated. 
 
 Optional (point 6): How would you put your work in context with best software engineering practice?
 
