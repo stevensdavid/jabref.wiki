@@ -59,7 +59,7 @@ for each project, along with reason(s) why you changed to a different one.
 > How well do examples and tests run on your system(s)?
 * All tests concluded without errors on Linux and Windows, while one single test failed on mac.
 
-We also investigated a number of other projects, but other main contestors to Jabref was Zulip and Youtube-dl. Zulip was discarded, since it was not possible to run it locally, while Youtube-dl was deemed a bit too unstructured in it's dealings with issues (a lot of them were requests from users).
+We also investigated a number of other projects, where the main contestors to Jabref was Zulip and Youtube-dl. Zulip was discarded, since it was not possible to run it locally, while Youtube-dl was deemed a bit too unstructured in it's dealings with issues (a lot of them were requests from users).
 
 
 ## Selected issue(s)
@@ -1383,7 +1383,7 @@ What are your main take-aways from this project? What did you learn?
 
 I think it was realy fun and a learning experince. Maybe our team was lucky in picking a good projekt where the owner were super friendly. I have learned among other thing that it is easy to underestimate how much work a feature might need. Also how important a good structure and documentation is for jumping in to bigger projects.
 
-Personally I have to say that this assignment was quite fun and valuable as well. Since coding took a backseat in my work, and I instead focused on the more documentation heavy side of the SE process, I do feel that I have learnt a lot about a subject which might be at the forefront of every aspiring developers mind. One of the key lessons I will take away from this is that the time required to actually take ideas that are so clear in your mind, and actually put them to paper (or some other form of deliverable), shouldn't be underestimated. 
+Personally I have to say that this assignment was quite fun and valuable as well. Since coding took a backseat in my work, and I instead focused on the more documentation heavy side of the SE process, I do feel that I have learnt a lot about a subject which might be at the forefront of every aspiring developers mind. One of the key lessons I will take away from this is that the time required to actually take ideas that are so clear in your mind, and actually put them to paper (or some other form of deliverable), shouldn't be underestimated.
 
 Optional (point 6): How would you put your work in context with best software engineering practice?
 
