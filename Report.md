@@ -65,8 +65,7 @@ We also investigated a number of other projects, where the main contestors to Ja
 ## Selected issue(s)
 
 ### Integrate ShortScience #6015
-<details>
-<summary>Title: Integrate ShortScience #6015</summary>
+Title: Integrate ShortScience #6015
 
 URL: https://github.com/JabRef/jabref/issues/6015
 
@@ -107,8 +106,7 @@ Optional (point 5): The PR has been accepted.
 </details>
 
 ### Integrate BibSonomy [#5888](https://github.com/JabRef/jabref/issues/5888)
-<details>
-<summary>Title: Integrate BibSonomy #5888</summary>
+Title: Integrate BibSonomy #5888
 
 URL: https://github.com/JabRef/jabref/issues/5888
 
@@ -215,11 +213,8 @@ The plan for this issue was the following:
 
 The points 1-3 has been completed, while the others are left untouched for the scope of this assignment. It is quite hard to estimate the time needed to complete this assignment, since the work done so far has been code independent. However, since the backend logic in large part seems to be implemented, and a lot of the GUI elements needed could be largely influenced by already existing implementations, the task might not be as big as it may seem. A rough estimate would be around 20-30 hours, documentation for the report included.
 
-</details>
-
 ### Keyboard shortcuts for data entry/editing [#6017](https://github.com/JabRef/jabref/issues/6017)
-<details>
-<summary>Title: Keyboard shortcuts for data entry/editing #6017</summary>
+Title: Keyboard shortcuts for data entry/editing #6017
 
 URL: https://github.com/JabRef/jabref/issues/6017
 
@@ -279,15 +274,17 @@ There are no existing test cases relating to refactored code since this is new f
 [After on Windows](https://gist.github.com/krisgun/169c80a6cf2e3dd221a8d9e2f6975a61)  
 [After on Mac](https://gist.github.com/Zodbigt/819fe44f3fea576fed3429d7a11625a8)
 
+<<<<<<< HEAD
 
 <details>
 <summary>12 new tests have been added</summary>
+=======
+12 new tests have been added
+>>>>>>> ae83409892e6825ec55e6cd0716304a0de2ab49c
 All new tests pass. They test for behavior edge cases in for the emacs comand. Such as right resulting text string and the position of the caret.
 
 [New tests](https://github.com/stevensdavid/jabref/blob/0f5c9016677353f733b39fa8ad9dc73a538decee/src/test/java/org/jabref/logic/util/strings/EmacsStringManipulatorTest.java)
 
-
-</details>
 
 #### Patch/fix
 [The diff is easiest viewed on GitHub.](https://github.com/JabRef/jabref/compare/master...stevensdavid:emacs)
@@ -304,7 +301,6 @@ Optional (point 5): passes automated checks
 ##### After implementation:  
 ![after_implementation](UML_Emacs_after.png)
 
-</details>
 
 ## Effort spent
 
