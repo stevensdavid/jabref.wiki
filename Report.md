@@ -286,7 +286,7 @@ All new tests pass. They test for behavior edge cases in for the emacs comand. S
 
 Optional (point 4): the patch is clean.
 
-Optional (point 5): passes automated checks 
+Optional (point 5): passes automated checks
 
 #### UML Class Diagram
 
@@ -327,21 +327,23 @@ What took time was setting up the project's IntelliJ configuration, including a 
 ### Felix
 For each team member, how much time was spent in
 
-1. plenary discussions/meetings;
+1. plenary discussions/meetings: 2h
 
 2. discussions within parts of the group;
+  * Of course there was some discussions between me and other members, these hours are baked into the other tasks
 
-3. reading documentation;
+3. reading documentation: 2,5h
 
 4. configuration and setup;
 
-5. analyzing code/output;
+5. analyzing code/output: 4h
 
-6. writing documentation;
+6. writing documentation: 16h
 
 7. writing code;
+  * Creating the GUI mockups involved some coding, but since the task was more heavy in the documentation department, I won't overlap time spent here.
 
-8. running code?
+8. running code: 1,5h
 
 For setting up tools and libraries (step 4), enumerate all dependencies
 you took care of and where you spent your time, if that time exceeds
@@ -392,7 +394,7 @@ you took care of and where you spent your time, if that time exceeds
 ### Tommy
 For each team member, how much time was spent in
 
-1. plenary discussions/meetings; 
+1. plenary discussions/meetings;
 
    * 2h
 
@@ -414,7 +416,7 @@ For each team member, how much time was spent in
 
 7. writing code;
 
-    * 8h 
+    * 8h
 
 8. running code?
 
