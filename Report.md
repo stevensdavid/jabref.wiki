@@ -103,6 +103,8 @@ Optional (point 4): the patch is clean.
 
 Optional (point 5): The PR has been accepted.
 
+</details>
+
 ### Integrate BibSonomy [#5888](https://github.com/JabRef/jabref/issues/5888)
 Title: Integrate BibSonomy #5888
 
@@ -233,9 +235,9 @@ Summary in one or two sentences
 
 - 6017FR06 *Ctrl + A (move cursor to the beginning of the line)*: Pressing the key combination Ctrl + A should move the cursor to the beginning of the line when in a text-field.
 
-- 6017FR07 *Alt + < (move cursor to the beginning of the document )*: Pressing the key combination Alt + < should move the cursor to the beginning of the text-field.
+- 6017FR07 *Alt + < (move cursor to the beginning of the document)*: Pressing the key combination Alt + < should move the cursor to the beginning of the text-field.
 
-- 6017FR08 *Alt + Shift + < (move cursor to the end of the document )*: Pressing the key combination Alt + Shift + < should move the cursor to the end of the text-field.
+- 6017FR08 *Alt + Shift + < (move cursor to the end of the document)*: Pressing the key combination Alt + Shift + < should move the cursor to the end of the text-field.
 
 - 6017FR09 *Ctrl + P (move cursor up one line)*: Pressing the key combination Ctrl + P should move the cursor up one line when in a text-field.
 
@@ -243,15 +245,15 @@ Summary in one or two sentences
 
 - 6017FR11 *Alt + L (lowercase word to the right of the cursor)*: Pressing the key combination Alt + L should lowercase the word right to the cursor in a text-field.
 
-- 6017FR12 *Alt + U (uppercase word to the right of the cursor)*: Pressing the key combination Alt + L should uppercase the word right to the cursor in a text-field.
+- 6017FR12 *Alt + U (uppercase word to the right of the cursor)*: Pressing the key combination Alt + U should uppercase the word right to the cursor in a text-field.
 
-- 6017FR13 *Alt + C (capitalize word to the right of the cursor)*: Pressing the key combination Alt + L should  capitalize the word right to the cursor in a text-field.
+- 6017FR13 *Alt + C (capitalize word to the right of the cursor)*: Pressing the key combination Alt + C should capitalize the word right to the cursor in a text-field.
 
 - 6017FR14 *Ctrl + K (remove line)*: Pressing the key combination Ctrl + K should remove all the characters to the right of the cursor on a line in a text-field.
 
 - 6017FR15 *Alt + D (remove word to the right of the cursor)*: Pressing the key combination Alt + D should remove the word to the right of the cursor's current position in a text-field. If the cursor is in a word, the characters to the right of the cursor in the aformetioned word should be removed.
 
-- 6017FR16 *Alt + DELETE (remove word to the left of the cursor)*: Pressing the key combination Alt + D should remove the word to the left of the cursor's current position in a text-field. If the cursor is in a word, the characters to the left of the cursor in the aformetioned word should be removed.
+- 6017FR16 *Alt + DELETE (remove word to the left of the cursor)*: Pressing the key combination Alt + DELETE should remove the word to the left of the cursor's current position in a text-field. If the cursor is in a word, the characters to the left of the cursor in the aformetioned word should be removed.
 
 Optional (point 3): trace tests to requirements.
 - 6017FR11 is tested through `lowercaseEditsTheNextWord`.
