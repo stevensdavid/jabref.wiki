@@ -1,36 +1,36 @@
 <h1>Report for assignment 4</h1>
 
-1. [Project](#project)
-2. [Onboarding experience](#onboarding-experience)
-3. [Selected issue(s)](#selected-issues)
-   1. [Integrate ShortScience #6015](#integrate-shortscience-6015)
-      1. [Requirements affected by functionality being refactored](#requirements-affected-by-functionality-being-refactored)
-      2. [Existing test cases relating to refactored code](#existing-test-cases-relating-to-refactored-code)
-      3. [Test results](#test-results)
-      4. [Patch/fix](#patchfix)
-   2. [Integrate BibSonomy #5888](#integrate-bibsonomy-5888)
-      1. [Requirements affected by functionality being refactored](#requirements-affected-by-functionality-being-refactored-1)
-      2. [Existing test cases relating to refactored code](#existing-test-cases-relating-to-refactored-code-1)
-         1. [Frontend](#frontend)
-         2. [Backend](#backend)
-      3. [Test results](#test-results-1)
-      4. [Patch/fix](#patchfix-1)
-      5. [Work plan](#work-plan)
-   3. [Keyboard shortcuts for data entry/editing #6017](#keyboard-shortcuts-for-data-entryediting-6017)
-      1. [Requirements affected by functionality being refactored](#requirements-affected-by-functionality-being-refactored-2)
-      2. [Existing test cases relating to refactored code](#existing-test-cases-relating-to-refactored-code-2)
-      3. [Test results](#test-results-2)
-      4. [Patch/fix](#patchfix-2)
-      5. [UML Class Diagram](#uml-class-diagram)
-         1. [Before implementation:](#before-implementation)
-         2. [After implementation:](#after-implementation)
-4. [Effort spent](#effort-spent)
-   1. [David](#david)
-   2. [Felix](#felix)
-   3. [Kristoffer](#kristoffer)
-   4. [Meng-Jin](#meng-jin)
-   5. [Tommy](#tommy)
-5. [Overall experience](#overall-experience)
+- [Project](#project)
+- [Onboarding experience](#onboarding-experience)
+- [Selected issue(s)](#selected-issues)
+  - [Integrate ShortScience #6015](#integrate-shortscience-6015)
+    - [Requirements affected by functionality being refactored](#requirements-affected-by-functionality-being-refactored)
+    - [Existing test cases relating to refactored code](#existing-test-cases-relating-to-refactored-code)
+    - [Test results](#test-results)
+    - [Patch/fix](#patchfix)
+  - [Integrate BibSonomy #5888](#integrate-bibsonomy-5888)
+    - [Requirements affected by functionality being refactored](#requirements-affected-by-functionality-being-refactored-1)
+    - [Existing test cases relating to refactored code](#existing-test-cases-relating-to-refactored-code-1)
+      - [Frontend](#frontend)
+      - [Backend](#backend)
+    - [Test results](#test-results-1)
+    - [Patch/fix](#patchfix-1)
+    - [Work plan](#work-plan)
+  - [Keyboard shortcuts for data entry/editing #6017](#keyboard-shortcuts-for-data-entryediting-6017)
+    - [Requirements affected by functionality being refactored](#requirements-affected-by-functionality-being-refactored-2)
+    - [Existing test cases relating to refactored code](#existing-test-cases-relating-to-refactored-code-2)
+    - [Test results](#test-results-2)
+    - [Patch/fix](#patchfix-2)
+    - [UML Class Diagram](#uml-class-diagram)
+      - [Before implementation:](#before-implementation)
+      - [After implementation:](#after-implementation)
+- [Effort spent](#effort-spent)
+  - [David](#david)
+  - [Felix](#felix)
+  - [Kristoffer](#kristoffer)
+  - [Meng-Jin](#meng-jin)
+  - [Tommy](#tommy)
+- [Overall experience](#overall-experience)
 
 ## Project
 
@@ -65,8 +65,7 @@ We also investigated a number of other projects, where the main contestors to Ja
 ## Selected issue(s)
 
 ### Integrate ShortScience #6015
-<details>
-<summary>Title: Integrate ShortScience #6015</summary>
+Title: Integrate ShortScience #6015
 
 URL: https://github.com/JabRef/jabref/issues/6015
 
@@ -107,8 +106,7 @@ Optional (point 5): The PR has been accepted.
 </details>
 
 ### Integrate BibSonomy [#5888](https://github.com/JabRef/jabref/issues/5888)
-<details>
-<summary>Title: Integrate BibSonomy #5888</summary>
+Title: Integrate BibSonomy #5888
 
 URL: https://github.com/JabRef/jabref/issues/5888
 
@@ -215,11 +213,8 @@ The plan for this issue was the following:
 
 The points 1-3 has been completed, while the others are left untouched for the scope of this assignment. It is quite hard to estimate the time needed to complete this assignment, since the work done so far has been code independent. However, since the backend logic in large part seems to be implemented, and a lot of the GUI elements needed could be largely influenced by already existing implementations, the task might not be as big as it may seem. A rough estimate would be around 20-30 hours, documentation for the report included.
 
-</details>
-
 ### Keyboard shortcuts for data entry/editing [#6017](https://github.com/JabRef/jabref/issues/6017)
-<details>
-<summary>Title: Keyboard shortcuts for data entry/editing #6017</summary>
+Title: Keyboard shortcuts for data entry/editing #6017
 
 URL: https://github.com/JabRef/jabref/issues/6017
 
@@ -276,16 +271,15 @@ There are no existing test cases relating to refactored code since this is new f
 [Before on Windows](https://gist.github.com/stevensdavid/cbe7a6508a440166d5c973e816d52e89)  
 [Before on Mac](https://gist.github.com/stevensdavid/380866e8271494da92b8066ec876457d)
 
+[After on Windows](https://gist.github.com/krisgun/169c80a6cf2e3dd221a8d9e2f6975a61)  
 [After on Mac](https://gist.github.com/Zodbigt/819fe44f3fea576fed3429d7a11625a8)
 
-<details>
-<summary>12 new tests have been added</summary>
+12 new tests have been added
+
 All new tests pass. They test for behavior edge cases in for the emacs comand. Such as right resulting text string and the position of the caret.
 
 [New tests](https://github.com/stevensdavid/jabref/blob/0f5c9016677353f733b39fa8ad9dc73a538decee/src/test/java/org/jabref/logic/util/strings/EmacsStringManipulatorTest.java)
 
-
-</details>
 
 #### Patch/fix
 [The diff is easiest viewed on GitHub.](https://github.com/JabRef/jabref/compare/master...stevensdavid:emacs)
@@ -302,32 +296,33 @@ Optional (point 5): passes automated checks
 ##### After implementation:  
 ![after_implementation](UML_Emacs_after.png)
 
-</details>
 
 ## Effort spent
 
 ### David
-For each team member, how much time was spent in
+> For each team member, how much time was spent in
 
-1. plenary discussions/meetings;
+1. plenary discussions/meetings: 2 hours
 
-2. discussions within parts of the group;
+2. discussions within parts of the group: 2.5 hours
 
-3. reading documentation;
+3. reading documentation: 5 hours
 
-4. configuration and setup;
+4. configuration and setup: 0.5 hours
 
-5. analyzing code/output;
+5. analyzing code/output: 3 hours
 
-6. writing documentation;
+6. writing documentation: 6.5 hours
 
-7. writing code;
+7. writing code: 10 hours
 
-8. running code?
+8. running code: essentially 0 hours
 
-For setting up tools and libraries (step 4), enumerate all dependencies
-you took care of and where you spent your time, if that time exceeds
-30 minutes.
+> For setting up tools and libraries (step 4), enumerate all dependencies
+> you took care of and where you spent your time, if that time exceeds
+> 30 minutes.
+
+What took time was setting up the project's IntelliJ configuration, including a Java 13 SDK. This was relatively painless, but had to be done on two computers using different operating systems.
 
 ### Felix
 For each team member, how much time was spent in
@@ -355,44 +350,40 @@ you took care of and where you spent your time, if that time exceeds
 ### Kristoffer
 For each team member, how much time was spent in
 
-1. plenary discussions/meetings;
+1. plenary discussions/meetings: 2 hrs
 
-2. discussions within parts of the group;
+2. discussions within parts of the group: 1 hrs
 
-3. reading documentation;
+3. reading documentation: 8 hrs
 
-4. configuration and setup;
+4. configuration and setup: IntelliJ 1.5 hrs
 
-5. analyzing code/output;
+5. analyzing code/output: 0.5 hrs
 
-6. writing documentation;
+6. writing documentation: 10 hrs
 
-7. writing code;
+7. writing code: 5 hrs
 
-8. running code?
-
-For setting up tools and libraries (step 4), enumerate all dependencies
-you took care of and where you spent your time, if that time exceeds
-30 minutes.
+8. running code: insignificant
 
 ### Meng-Jin
 For each team member, how much time was spent in
 
-1. plenary discussions/meetings;
+1. plenary discussions/meetings: 3 hours
 
-2. discussions within parts of the group;
+2. discussions within parts of the group: 1 hours
 
-3. reading documentation;
+3. reading documentation: 5 hours
 
-4. configuration and setup;
+4. configuration and setup: 1 hours
 
-5. analyzing code/output;
+5. analyzing code/output: 6 hours
 
-6. writing documentation;
+6. writing documentation: 1 hours
 
-7. writing code;
+7. writing code: 8 hours
 
-8. running code?
+8. running code: 1 hours
 
 For setting up tools and libraries (step 4), enumerate all dependencies
 you took care of and where you spent your time, if that time exceeds
@@ -401,19 +392,29 @@ you took care of and where you spent your time, if that time exceeds
 ### Tommy
 For each team member, how much time was spent in
 
-1. plenary discussions/meetings;
+1. plenary discussions/meetings; 
+
+   * 2h
 
 2. discussions within parts of the group;
 
 3. reading documentation;
 
+   * 2h
+
 4. configuration and setup;
 
 5. analyzing code/output;
 
+     * 9h
+
 6. writing documentation;
 
+    * 5h
+
 7. writing code;
+
+    * 8h 
 
 8. running code?
 
@@ -428,6 +429,8 @@ What are your main take-aways from this project? What did you learn?
 I think it was realy fun and a learning experince. Maybe our team was lucky in picking a good projekt where the owner were super friendly. I have learned among other thing that it is easy to underestimate how much work a feature might need. Also how important a good structure and documentation is for jumping in to bigger projects.
 
 Personally I have to say that this assignment was quite fun and valuable as well. Since coding took a backseat in my work, and I instead focused on the more documentation heavy side of the SE process, I do feel that I have learnt a lot about a subject which might be at the forefront of every aspiring developers mind. One of the key lessons I will take away from this is that the time required to actually take ideas that are so clear in your mind, and actually put them to paper (or some other form of deliverable), shouldn't be underestimated. Also, I think it was quite fun how excited, and accommodating the owners of the project where, giving us feedback along the way! 
+
+This was the most enjoyable lab out of the ones in this course. I really liked actually contributing with something meaningful for a program that people actually use. The main takeaway will probably be how much time is actually spent reading documentation and wrapping your head around big code bases. And the fact that with enough time spent, it's actually possible to get a grip huge amounts of code.
 
 Optional (point 6): How would you put your work in context with best software engineering practice?
 
