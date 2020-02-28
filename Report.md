@@ -104,6 +104,8 @@ Optional (point 4): the patch is clean.
 
 Optional (point 5): The PR has been accepted.
 
+</details>
+
 ### Integrate BibSonomy [#5888](https://github.com/JabRef/jabref/issues/5888)
 <details>
 <summary>Title: Integrate BibSonomy #5888</summary>
