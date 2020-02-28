@@ -248,9 +248,9 @@ Summary in one or two sentences
 
 - 6017FR11 *Alt + L (lowercase word to the right of the cursor)*: Pressing the key combination Alt + L should lowercase the word right to the cursor in a text-field.
 
-- 6017FR12 *Alt + U (uppercase word to the right of the cursor)*: Pressing the key combination Alt + L should uppercase the word right to the cursor in a text-field.
+- 6017FR12 *Alt + U (uppercase word to the right of the cursor)*: Pressing the key combination Alt + U should uppercase the word right to the cursor in a text-field.
 
-- 6017FR13 *Alt + C (capitalize word to the right of the cursor)*: Pressing the key combination Alt + L should  capitalize the word right to the cursor in a text-field.
+- 6017FR13 *Alt + C (capitalize word to the right of the cursor)*: Pressing the key combination Alt + C should capitalize the word right to the cursor in a text-field.
 
 - 6017FR14 *Ctrl + K (remove line)*: Pressing the key combination Ctrl + K should remove all the characters to the right of the cursor on a line in a text-field.
 
